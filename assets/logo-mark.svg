@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="WorkFlow Systems Group">
+  <!-- The loop from the original logo, reduced to one line: three stages, three handoffs, one of them live. -->
+  <circle cx="24" cy="24" r="18" fill="none" stroke="#12203A" stroke-width="3.2" stroke-linecap="round"
+          stroke-dasharray="23.2 14.5" transform="rotate(-187.4 24 24)"/>
+  <circle cx="24" cy="6" r="3.4" fill="#3F8A2A"/>
+  <circle cx="39.59" cy="33" r="3.4" fill="#12203A"/>
+  <circle cx="8.41" cy="33" r="3.4" fill="#12203A"/>
+</svg>

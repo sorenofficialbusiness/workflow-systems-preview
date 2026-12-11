@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 64" role="img" aria-label="WorkFlow Systems Group">
+  <!-- Wordmark set in Archivo (wdth 125, wght 800 / 500). Convert text to outlines before sending to a printer. -->
+  <g transform="translate(4 8)">
+    <circle cx="24" cy="24" r="18" fill="none" stroke="#12203A" stroke-width="3.2" stroke-linecap="round"
+            stroke-dasharray="23.2 14.5" transform="rotate(-187.4 24 24)"/>
+    <circle cx="24" cy="6" r="3.4" fill="#3F8A2A"/>
+    <circle cx="39.59" cy="33" r="3.4" fill="#12203A"/>
+    <circle cx="8.41" cy="33" r="3.4" fill="#12203A"/>
+  </g>
+  <text x="68" y="33" fill="#12203A" font-family="Archivo, 'Archivo Expanded', Arial, sans-serif"
+        font-size="25" font-weight="800" font-stretch="125%" letter-spacing="-0.5">WorkFlow</text>
+  <text x="69" y="52" fill="#56607A" font-family="Archivo, Arial, sans-serif"
+        font-size="12.5" font-weight="500" letter-spacing="1.6">Systems Group</text>
+</svg>

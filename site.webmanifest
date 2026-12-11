@@ -1,0 +1,11 @@
+{
+  "name": "WorkFlow Systems Group",
+  "short_name": "WorkFlow",
+  "icons": [
+    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "assets/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+  ],
+  "theme_color": "#12203A",
+  "background_color": "#F5F6F3",
+  "display": "browser"
+}
