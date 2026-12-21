@@ -280,3 +280,4 @@ fieldset[aria-invalid="true"] { outline: 2px solid #B3261E; outline-offset: 6px;
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
 }
+@media (prefers-reduced-motion: reduce) { dialog, dialog::backdrop { animation: none !important; transition: none !important; } }

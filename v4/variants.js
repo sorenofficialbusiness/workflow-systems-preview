@@ -22,6 +22,7 @@
   function load() {
     var p = {}, saved = {}, q = {};
     try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+    if (!saved || typeof saved !== "object") saved = {};
     if (saved.r !== REV) delete saved.problem; // round-1 problem letters meant other diagrams
     try { new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); } catch (e) {}
     SECTIONS.forEach(function (s) {
