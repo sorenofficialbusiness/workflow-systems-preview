@@ -536,3 +536,8 @@ fieldset[aria-invalid="true"] { outline: 2px solid #B3261E; outline-offset: 6px;
 .i3-vis .sp-list li { background: var(--paper); }
 .i3-vis .sc-proc[data-step="2"] .auto { background: transparent; }
 .i3-vis .sf-d, .i3-vis .sf-form, .i3-vis .sb-card, .i3-vis .sp-plan { box-shadow: none; }
+
+/* Tester fixes 21 Dec: problem B sheets tap to flip; captions on inline examples; no clipped names on phones */
+.pb-stage { cursor: pointer; }
+.svc-note { margin-top: 18px; text-align: center; }
+@media (max-width: 520px) { .sheet-rows span { text-overflow: clip; font-size: 13px; padding: 7px 6px; } }

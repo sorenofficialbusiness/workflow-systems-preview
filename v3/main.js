@@ -115,7 +115,10 @@ function twoState(box, target) {
     $("#pa-device").addEventListener("click", () => set(phone.dataset.state === "before" ? "after" : "before"));
   }
   const pb = $(".pb"), stage = $("#pb-stage");
-  if (pb && stage) twoState(pb, stage);
+  if (pb && stage) {
+    const setB = twoState(pb, stage);
+    stage.addEventListener("click", () => setB(stage.dataset.state === "before" ? "after" : "before"));
+  }
   $$(".i2-row").forEach((row) => twoState(row, row));
 })();
 
