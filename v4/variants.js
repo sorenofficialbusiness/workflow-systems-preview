@@ -1,0 +1,108 @@
+/* Review switch for v4: lets Jude pick between design options (hero, problem, services).
+   Query string wins, then localStorage ("wf4-picks"), then the recommended default. ?panel=off hides the pill.
+   TO REMOVE after the picks: see REDESIGN-V4.md (hard-code the picks, delete the other [data-pick] blocks,
+   this file, its <script> tag and the .rv-* CSS). */
+(function () {
+  var KEY = "wf4-picks";
+  var SECTIONS = [
+    { key: "hero", title: "Landing section (hero)", def: "1", opts: [
+      ["1", "Wide lines", "Full screen width on navy with a faint drafting grid. The nine lines run to the right edge into One system and bend away from your cursor."],
+      ["2", "Horizon", "Deep evergreen. A big headline at the top; the lines run across the whole screen below it, loose at the left, one line at the right."],
+      ["3", "Compact", "A shorter band on soft blue-grey, so the next section shows. Four labelled boxes wired into One system; the wire nearest the cursor lights up."],
+      ["4", "Framed", "The hero on a large rounded panel, navy blending into deep green. A soft light follows the cursor."]
+    ] },
+    { key: "problem", title: "The problem (under the hero)", def: "a", opts: [
+      ["a", "Doesn't scale chart", "Text left. Right: as clients grow, spreadsheets and manual steps climb a step at a time; with a system the line stays low."],
+      ["b", "One booking's path", "Text left. Right: one booking's tangled route between six stops (a spaghetti diagram)."],
+      ["c", "The phone", "Text left. Right: v3's phone, still, showing the scattered day."]
+    ] },
+    { key: "services", title: "Services (navy band)", def: "a", opts: [
+      ["a", "Drawn panels", "S3's three tall panels, each with a line drawing of the service in the middle."],
+      ["b", "Glimpses", "Each panel opens with a small light screen of the real thing: the spreadsheet, the booking card, the 9-step list."],
+      ["c", "Wide rows", "The three services stacked as wide panels, text left and a large drawing right."]
+    ] }
+  ];
+  var DEF = {}; SECTIONS.forEach(function (s) { DEF[s.key] = s.def; });
+  function valid(k, v) { for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].key === k) return SECTIONS[i].opts.some(function (o) { return o[0] === v; }); return false; }
+  function load() {
+    var p = {}, saved = {}, q = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+    try { new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); } catch (e) {}
+    SECTIONS.forEach(function (s) {
+      p[s.key] = valid(s.key, q[s.key]) ? q[s.key] : valid(s.key, saved[s.key]) ? saved[s.key] : s.def;
+    });
+    return p;
+  }
+  function save(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
+  var picks = load();
+  save(picks);
+  var root = document.documentElement;
+  function apply() {
+    SECTIONS.forEach(function (s) { root.setAttribute("data-" + s.key, picks[s.key]); });
+    document.querySelectorAll("[data-pick]").forEach(function (el) {
+      el.hidden = picks[el.getAttribute("data-pick")] !== el.getAttribute("data-val");
+    });
+    document.dispatchEvent(new Event("wf4-picks"));
+  }
+  function ready(fn) { if (document.readyState !== "loading") fn(); else document.addEventListener("DOMContentLoaded", fn); }
+  // the markup is parsed already when this script runs (it sits at the end of <body>)
+  try { apply(); } catch (e) { ready(apply); }
+
+  function queryString() { return SECTIONS.map(function (s) { return s.key + "=" + picks[s.key]; }).join("&"); }
+  function summary() {
+    var lines = ["Workflow Systems v4: my picks"];
+    SECTIONS.forEach(function (s) {
+      var name = ""; s.opts.forEach(function (o) { if (o[0] === picks[s.key]) name = o[1]; });
+      lines.push(s.title + ": " + picks[s.key] + " (" + name + ")");
+    });
+    lines.push("Link: " + location.origin + location.pathname + "?" + queryString());
+    return lines.join("\n");
+  }
+
+  ready(function () {
+    var off = false;
+    try { off = new URLSearchParams(location.search).get("panel") === "off"; } catch (e) {}
+    if (off) return;
+    var pill = document.createElement("button");
+    pill.type = "button"; pill.className = "rv-pill"; pill.textContent = "Design options";
+    pill.setAttribute("aria-haspopup", "dialog");
+    var panel = document.createElement("div");
+    panel.className = "rv-panel"; panel.hidden = true; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Design options");
+    document.body.appendChild(pill); document.body.appendChild(panel);
+
+    function render() {
+      var h = '<h2>Design options</h2><p>Review only. Tap an option and the page changes. When you are happy, tap Copy my picks.</p>';
+      SECTIONS.forEach(function (s) {
+        h += '<div class="rv-sec"><h3>' + s.title + '</h3>';
+        s.opts.forEach(function (o) {
+          h += '<button type="button" class="rv-opt' + (picks[s.key] === o[0] ? " on" : "") + '" data-k="' + s.key + '" data-v="' + o[0] + '" aria-pressed="' + (picks[s.key] === o[0]) + '"><b>' + o[0].toUpperCase() + ": " + o[1] + (o[0] === s.def ? ' <i>(recommended)</i>' : "") + '</b><span>' + o[2] + '</span></button>';
+        });
+        h += "</div>";
+      });
+      h += '<textarea class="rv-copy" id="rv-copy" readonly hidden></textarea>';
+      h += '<div class="rv-acts"><button type="button" class="go" id="rv-copybtn">Copy my picks</button><button type="button" id="rv-reset">Back to recommended</button><button type="button" id="rv-close">Close</button></div>';
+      panel.innerHTML = h;
+    }
+    render();
+    pill.addEventListener("click", function () { panel.hidden = !panel.hidden; if (!panel.hidden) panel.scrollTop = 0; });
+    panel.addEventListener("click", function (e) {
+      var o = e.target.closest(".rv-opt");
+      if (o) {
+        picks[o.dataset.k] = o.dataset.v; save(picks);
+        try { history.replaceState(null, "", "?" + queryString()); } catch (er) {}
+        var top = panel.scrollTop; apply(); render(); panel.scrollTop = top;
+        return;
+      }
+      if (e.target.id === "rv-close") { panel.hidden = true; pill.focus(); }
+      if (e.target.id === "rv-reset") { picks = JSON.parse(JSON.stringify(DEF)); save(picks); try { history.replaceState(null, "", "?" + queryString()); } catch (er) {} apply(); render(); }
+      if (e.target.id === "rv-copybtn") {
+        var txt = summary(), ta = document.getElementById("rv-copy"), btn = e.target;
+        function fallback() { ta.hidden = false; ta.value = txt; ta.focus(); ta.select(); btn.textContent = "Select and copy the text below"; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { btn.textContent = "Copied"; ta.hidden = false; ta.value = txt; setTimeout(function () { btn.textContent = "Copy my picks"; }, 2500); }, fallback);
+        } else fallback();
+      }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; pill.focus(); } });
+  });
+})();

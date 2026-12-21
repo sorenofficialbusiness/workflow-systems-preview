@@ -1,0 +1,166 @@
+/* Workflow Systems Group v4: the hero (landing section), four variants.
+   Scoped under .hero. Uses the tokens and fonts from styles.css (--gutter, --font-head, --font-body, --paper, --ink, --green...).
+   Law: one focus. Each variant has one bold element (the lines, or the wired diagram); everything else stays quiet.
+   Motion lives in hero.js: draw in once, then move only in answer to the cursor. */
+
+.hero { --bar-h: 73px; position: relative; }
+.hero .hv { position: relative; isolation: isolate; overflow: hidden; }
+.hero .hv-copy { position: relative; z-index: 2; }
+.hero .hv .hv-h { font-family: var(--font-head); font-weight: 520; letter-spacing: -.024em; line-height: 1.03; margin: 0; max-width: 13ch; text-wrap: balance; }
+.hero .hv .hv-line { margin: 26px 0 0; font-size: clamp(19px, .45vw + 14px, 22px); line-height: 1.45; max-width: 34ch; text-wrap: pretty; }
+.hero .hv-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 38px; padding: 0 32px; border-radius: 999px; font: 700 18px/1.2 var(--font-body); text-decoration: none; transition: background-color .18s, color .18s, box-shadow .18s; }
+.hero .hv-art { display: block; overflow: visible; touch-action: pan-y; }
+.hero .hv-art path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hero .hv-art .lbl { font: 600 16px var(--font-body); paint-order: stroke; stroke-width: 7px; stroke-linejoin: round; opacity: 0; transition: opacity .6s; }
+.hero .hv-art .lbl.on { opacity: 1; }
+.hero .hv-art .end { font: 600 19px var(--font-head); letter-spacing: -.01em; stroke: none; opacity: 0; transition: opacity .8s; }
+.hero .hv-art.done .end { opacity: 1; }
+.hero .hv-art .node { opacity: 0; transition: opacity .6s; }
+.hero .hv-art.done .node { opacity: 1; }
+.hero .hv-art .halo { opacity: 0; transition: opacity .8s .2s; }
+.hero .hv-art.done .halo { opacity: 1; }
+
+/* ---------- 1. Wide lines: navy, drafting grid fading out behind the text, a soft light where the lines meet ---------- */
+.hero .hv1 {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; column-gap: clamp(20px, 2.5vw, 48px);
+  min-height: calc(100svh - var(--bar-h)); padding-left: var(--gutter);
+  background: linear-gradient(180deg, #12203A 0%, #0F1C33 100%); color: #F5F6F3;
+}
+.hero .hv1::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(190, 208, 235, .075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(190, 208, 235, .075) 1px, transparent 1px),
+    linear-gradient(rgba(190, 208, 235, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(190, 208, 235, .035) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+  background-position: -1px -1px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 18%, rgba(0, 0, 0, .55) 46%, #000 70%);
+  mask-image: linear-gradient(90deg, transparent 18%, rgba(0, 0, 0, .55) 46%, #000 70%);
+}
+.hero .hv1::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 30% 42% at var(--meet-x, 80%) var(--meet-y, 50%), rgba(155, 214, 126, .17), rgba(155, 214, 126, .05) 45%, transparent 72%); }
+.hero .hv1 .hv-copy { padding: 56px 0; }
+.hero .hv1 .hv-h { font-size: clamp(42px, 4.5vw, 74px); max-width: 12.5ch; color: #F5F6F3; }
+.hero .hv1 .hv-line { color: #C3CCDD; }
+.hero .hv1 .hv-art { width: 100%; height: min(66svh, 620px); }
+.hero .hv1 .hv-art path { stroke: rgba(205, 217, 238, .46); stroke-width: 1.6; }
+.hero .hv1 .hv-art path.live { stroke: #9BD67E; stroke-width: 3; }
+.hero .hv1 .hv-art .lbl { fill: #AFBBD0; stroke: #11203A; }
+.hero .hv1 .hv-art .end { fill: #CDEBBE; }
+.hero .hv1 .hv-art .node { fill: #9BD67E; }
+.hero .hv1 .hv-art .halo { fill: none; stroke: rgba(155, 214, 126, .35); stroke-width: 1.2; }
+.hero .hv1 .hv-art .dot { fill: #9BD67E; }
+.hero .hv1 .hv-btn, .hero .hv4 .hv-btn { background: #9BD67E; color: #10203A; }
+.hero .hv1 .hv-btn:hover, .hero .hv4 .hv-btn:hover { background: #B6E59F; }
+.hero .hv1 .hv-btn:focus-visible, .hero .hv2 .hv-btn:focus-visible, .hero .hv4 .hv-btn:focus-visible { outline: 3px solid #F5F6F3; outline-offset: 4px; border-radius: 999px; }
+
+/* ---------- 2. Horizon: deep evergreen with paper grain, headline big, lines across the full width ---------- */
+.hero .hv2 {
+  display: flex; flex-direction: column; min-height: calc(100svh - var(--bar-h)); color: #F3F6EF;
+  background:
+    radial-gradient(90% 70% at 88% 8%, rgba(46, 104, 74, .55), transparent 62%),
+    radial-gradient(70% 60% at 0% 100%, rgba(5, 24, 16, .55), transparent 70%),
+    #113226;
+}
+.hero .hv2::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 260px 260px; }
+.hero .hv2 .hv-top { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; column-gap: clamp(32px, 5vw, 96px); padding: clamp(40px, 7svh, 88px) var(--gutter) 0; position: relative; z-index: 2; }
+.hero .hv2 .hv-h { font-size: clamp(46px, 6.3vw, 112px); line-height: .98; letter-spacing: -.032em; max-width: 14ch; font-weight: 480; }
+.hero .hv2 .hv-line { margin-top: 0; color: #D0DED3; max-width: 28ch; }
+.hero .hv2 .hv-side { padding-bottom: .35em; }
+.hero .hv2 .hv-btn { margin-top: 28px; background: #F5F6F3; color: #113226; }
+.hero .hv2 .hv-btn:hover { background: #DDEFD3; }
+.hero .hv2 .hv-art { flex: 1 1 auto; width: 100%; min-height: 300px; }
+.hero .hv2 .hv-art path { stroke: rgba(214, 232, 218, .42); stroke-width: 1.6; }
+.hero .hv2 .hv-art path.live { stroke: #9BD67E; stroke-width: 3; }
+.hero .hv2 .hv-art .lbl { fill: #BCD0C2; stroke: #133729; stroke-width: 5px; }
+.hero .hv2 .hv-art .end { fill: #CDEBBE; }
+
+/* ---------- 3. Compact: blue-grey band, the logo's broken ring large and faint, four boxes wired to one system ---------- */
+.hero .hv3 { background: linear-gradient(155deg, #E2E8EF 0%, #D6DEE7 55%, #CCD6E1 100%); color: #12203A; border-bottom: 1px solid #C4CEDA; }
+.hero .hv3-in { width: min(1200px, 100% - 2 * var(--gutter)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; column-gap: clamp(32px, 5vw, 88px); min-height: min(630px, calc(100svh - var(--bar-h) - 150px)); padding: clamp(48px, 6vw, 88px) 0; }
+.hero .hv3 .hv-h { font-size: clamp(38px, 3.9vw, 60px); max-width: 13ch; }
+.hero .hv3 .hv-line { color: #3A4760; }
+.hero .hv3 .hv-btn { background: #12203A; color: #fff; }
+.hero .hv3 .hv-btn:hover { background: #22345A; }
+.hero .hv3-art { position: relative; }
+.hero .hv3-ring { position: absolute; left: 50%; top: 50%; width: 118%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: -1; overflow: visible; pointer-events: none; }
+.hero .hv3-ring circle { fill: rgba(18, 32, 58, .05); }
+.hero .hv3-ring circle:first-child { fill: none; stroke: rgba(18, 32, 58, .07); stroke-dashoffset: 0; }
+.hero .hv3-ring .dot-g { fill: rgba(63, 138, 42, .16); }
+.hero .hv3-map { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.hero .hv3-wires path { stroke: #8593A8; stroke-width: 2.25; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke .35s, stroke-width .35s; }
+.hero .hv3-wires path.lit { stroke: #3F8A2A; stroke-width: 3.5; }
+.hero .hv3-src rect { fill: #FFFFFF; stroke: #BFC9D6; stroke-width: 1.25; transition: stroke .35s; }
+.hero .hv3-src text { font: 600 19px var(--font-body); fill: #12203A; }
+.hero .hv3-src circle { fill: #8593A8; transition: fill .35s; }
+.hero .hv3-src g.lit rect { stroke: #3F8A2A; stroke-width: 2; }
+.hero .hv3-src g.lit circle { fill: #3F8A2A; }
+.hero .hv3-src g { opacity: 0; transform: translateX(-10px); transition: opacity .6s, transform .8s var(--out, ease-out); }
+.hero .hv3-sys rect { fill: #12203A; }
+.hero .hv3-sys circle { fill: #9BD67E; }
+.hero .hv3-sys text { font: 600 23px var(--font-head); letter-spacing: -.01em; fill: #F5F6F3; }
+.hero .hv3-sys { opacity: 0; transition: opacity .7s; }
+/* draw-in, started by hero.js adding .is-in */
+.hero .hv3.is-in .hv3-src g { opacity: 1; transform: none; }
+.hero .hv3.is-in .hv3-src g:nth-child(2) { transition-delay: .12s; }
+.hero .hv3.is-in .hv3-src g:nth-child(3) { transition-delay: .24s; }
+.hero .hv3.is-in .hv3-src g:nth-child(4) { transition-delay: .36s; }
+.hero .hv3.is-in .hv3-wires path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s cubic-bezier(.5, 0, .2, 1) .6s, stroke .35s, stroke-width .35s; }
+.hero .hv3.is-in .hv3-wires path:nth-child(2) { transition-delay: .72s, 0s, 0s; }
+.hero .hv3.is-in .hv3-wires path:nth-child(3) { transition-delay: .84s, 0s, 0s; }
+.hero .hv3.is-in .hv3-wires path:nth-child(4) { transition-delay: .96s, 0s, 0s; }
+.hero .hv3.is-in .hv3-sys { opacity: 1; transition-delay: 1.75s; }
+.hero .hv3-ring circle:first-child { transition: stroke-dashoffset 2.4s cubic-bezier(.3, 0, .2, 1); }
+.hero .hv3:not(.is-in) .hv3-ring circle:first-child { stroke-dashoffset: 30; }
+.hero .hv3 .hv-btn:focus-visible { outline: 3px solid #3F8A2A; outline-offset: 4px; border-radius: 999px; }
+
+/* ---------- 4. Framed: a rounded panel, navy into deep green, a soft light that follows the cursor ---------- */
+.hero .hv4 { padding: 14px; background: var(--paper, #F5F6F3); }
+.hero .hv4-panel { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; column-gap: clamp(24px, 4vw, 72px);
+  min-height: calc(100svh - var(--bar-h) - 28px); padding: 48px clamp(32px, 5vw, 88px); border-radius: 28px; color: #F5F6F3; touch-action: pan-y;
+  background: linear-gradient(100deg, #12203A 0%, #12213A 32%, #142F39 58%, #163E33 80%, #17472F 100%); }
+.hero .hv4-panel::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle min(34vw, 460px) at var(--lx, 72%) var(--ly, 50%), rgba(155, 214, 126, .15), rgba(155, 214, 126, .05) 45%, transparent 72%); }
+.hero .hv4 .hv-h { font-size: clamp(40px, 4.1vw, 66px); max-width: 12.5ch; }
+.hero .hv4 .hv-line { color: #C3CCDD; }
+.hero .hv4 .hv-art { width: 100%; height: min(54svh, 470px); }
+.hero .hv4 .hv-art path { stroke: rgba(210, 226, 232, .46); stroke-width: 1.6; }
+.hero .hv4 .hv-art path.live { stroke: #9BD67E; stroke-width: 3; }
+.hero .hv4 .hv-art .lbl { fill: #B3C0D0; stroke: #142B3A; }
+.hero .hv4 .hv-art .end { fill: #CDEBBE; }
+.hero .hv4 .hv-art .node { fill: #9BD67E; }
+
+/* ---------- Narrower screens: stack, nothing overlaps (phone design pass comes later) ---------- */
+@media (max-width: 1100px) {
+  .hero .hv2 .hv-top { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .hero .hv2 .hv-h { max-width: 15ch; }
+}
+@media (max-width: 860px) {
+  .hero .hv1 { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-right: 0; }
+  .hero .hv1 .hv-copy { padding: 44px var(--gutter) 8px 0; }
+  .hero .hv1 .hv-art { height: 300px; margin-bottom: 24px; }
+  .hero .hv1::before { -webkit-mask-image: linear-gradient(180deg, transparent 30%, #000 70%); mask-image: linear-gradient(180deg, transparent 30%, #000 70%); }
+  .hero .hv2 { min-height: 0; }
+  .hero .hv2 .hv-art { flex: none; height: 300px; min-height: 0; margin-top: 12px; }
+  .hero .hv3-in { grid-template-columns: minmax(0, 1fr); row-gap: 40px; min-height: 0; }
+  .hero .hv3-art { max-width: 520px; }
+  .hero .hv4-panel { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 40px 24px 16px; border-radius: 22px; }
+  .hero .hv4 { padding: 10px; }
+  .hero .hv4 .hv-art { height: 280px; }
+}
+@media (max-width: 480px) {
+  .hero .hv .hv-line { margin-top: 18px; }
+  .hero .hv-btn { margin-top: 28px; }
+}
+
+/* ---------- Reduced motion: the final picture, nothing moves ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero .hv-art .lbl, .hero .hv-art .end, .hero .hv-art .node, .hero .hv-art .halo,
+  .hero .hv3-src g, .hero .hv3-wires path, .hero .hv3-sys, .hero .hv3-ring circle { transition: none !important; }
+  .hero .hv3-src g { opacity: 1; transform: none; }
+  .hero .hv3-wires path { stroke-dashoffset: 0; }
+  .hero .hv3-sys { opacity: 1; }
+  .hero .hv3:not(.is-in) .hv3-ring circle:first-child { stroke-dashoffset: 0; }
+}

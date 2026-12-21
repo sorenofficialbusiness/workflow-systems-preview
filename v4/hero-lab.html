@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-US" data-font="2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Hero lab (review only) | Workflow Systems Group</title>
+  <meta name="description" content="Workflow Systems Group designs and builds custom operational systems for small businesses: workflow automation, event and booking management, and process optimization with ongoing support.">
+  <meta name="theme-color" content="#12203A">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="font-link" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hero.css">
+  <style>.lab-next { min-height: 140vh; padding: 96px var(--gutter); background: var(--paper); } .lab-next h2 { font-size: var(--h2); max-width: 20ch; } .lab-next p { margin-top: 16px; color: var(--slate); max-width: 52ch; }</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top" aria-label="Workflow Systems Group, back to top">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="23.2 14.5" transform="rotate(-187.4 24 24)"/>
+        <circle cx="24" cy="6" r="3.4" fill="var(--green)"/>
+        <circle cx="39.59" cy="33" r="3.4" fill="currentColor"/>
+        <circle cx="8.41" cy="33" r="3.4" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">Workflow<span>Systems Group</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn-small" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ 1. Hero: four variants (switch: hero=1|2|3|4, default 1) ============
+     Belongs with hero.css (styles) and hero.js (motion). Same words in all four.
+     To remove the switch after Jude's pick: keep the chosen block, delete the other three and drop its data-pick/hidden. -->
+<section class="hero" id="top" aria-label="Introduction">
+
+  <!-- 1. Wide lines: v1's layout across the full screen width, navy with a faint drafting grid -->
+  <div class="hv hv1" data-pick="hero" data-val="1">
+    <div class="hv-copy">
+      <h1 class="hv-h" id="hero-title-1">Custom operational systems that scale your business.</h1>
+      <p class="hv-line">We connect your intake, scheduling, payments and email into one system.</p>
+      <a class="hv-btn" href="#contact">Get in touch</a>
+    </div>
+    <svg class="hv-art" aria-hidden="true" focusable="false"></svg>
+  </div>
+
+  <!-- 2. Horizon: big headline, the lines run across the whole width below it, deep evergreen with a paper grain -->
+  <div class="hv hv2" data-pick="hero" data-val="2" hidden>
+    <div class="hv-top">
+      <h1 class="hv-h" id="hero-title-2">Custom operational systems that scale your business.</h1>
+      <div class="hv-side">
+        <p class="hv-line">We connect your intake, scheduling, payments and email into one system.</p>
+        <a class="hv-btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <svg class="hv-art" aria-hidden="true" focusable="false"></svg>
+  </div>
+
+  <!-- 3. Compact: v2's shape, four boxes wired into one system, blue-grey with the logo's broken ring behind -->
+  <div class="hv hv3" data-pick="hero" data-val="3" hidden>
+    <div class="hv3-in">
+      <div class="hv-copy">
+        <h1 class="hv-h" id="hero-title-3">Custom operational systems that scale your business.</h1>
+        <p class="hv-line">We connect your intake, scheduling, payments and email into one system.</p>
+        <a class="hv-btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="hv3-art" aria-hidden="true">
+        <svg class="hv3-ring" viewBox="0 0 48 48" focusable="false">
+          <circle cx="24" cy="24" r="18" fill="none" stroke-width=".8" stroke-linecap="round" stroke-dasharray="23.2 14.5" transform="rotate(-187.4 24 24)"/>
+          <circle class="dot-g" cx="24" cy="6" r="1.05"/>
+          <circle cx="39.59" cy="33" r="1.05"/>
+          <circle cx="8.41" cy="33" r="1.05"/>
+        </svg>
+        <svg class="hv3-map" viewBox="0 0 600 400" focusable="false">
+          <g class="hv3-wires" fill="none">
+            <path pathLength="1" d="M176 58 C300 58 290 184 388 184"/>
+            <path pathLength="1" d="M176 154 C290 154 300 195 388 195"/>
+            <path pathLength="1" d="M176 246 C290 246 300 206 388 206"/>
+            <path pathLength="1" d="M176 342 C300 342 290 217 388 217"/>
+          </g>
+          <g class="hv3-src">
+            <g><rect x="6" y="30" width="170" height="56" rx="14"/><text x="30" y="65">Intake</text><circle cx="176" cy="58" r="4.5"/></g>
+            <g><rect x="6" y="126" width="170" height="56" rx="14"/><text x="30" y="161">Scheduling</text><circle cx="176" cy="154" r="4.5"/></g>
+            <g><rect x="6" y="218" width="170" height="56" rx="14"/><text x="30" y="253">Payments</text><circle cx="176" cy="246" r="4.5"/></g>
+            <g><rect x="6" y="314" width="170" height="56" rx="14"/><text x="30" y="349">Email</text><circle cx="176" cy="342" r="4.5"/></g>
+          </g>
+          <g class="hv3-sys">
+            <rect x="388" y="146" width="208" height="108" rx="20"/>
+            <circle cx="418" cy="200" r="6.5"/>
+            <text x="436" y="208">One system</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Framed: a rounded panel inset from the page, navy blending into deep green, a soft light follows the cursor -->
+  <div class="hv hv4" data-pick="hero" data-val="4" hidden>
+    <div class="hv4-panel">
+      <div class="hv-copy">
+        <h1 class="hv-h" id="hero-title-4">Custom operational systems that scale your business.</h1>
+        <p class="hv-line">We connect your intake, scheduling, payments and email into one system.</p>
+        <a class="hv-btn" href="#contact">Get in touch</a>
+      </div>
+      <svg class="hv-art" aria-hidden="true" focusable="false"></svg>
+    </div>
+  </div>
+
+</section>
+
+<section class="lab-next" id="problem">
+  <h2>Most small businesses don’t fail because of lack of effort.</h2>
+  <p>Dummy section for the hero lab: it stands in for the rest of the page so the hero can be checked in place (scroll, off-screen pause, the compact band's next section).</p>
+</section>
+<section class="lab-next" id="contact" style="min-height: 60vh"><h2>Get in touch.</h2></section>
+</main>
+
+<script>
+/* Lab only: show the variant from ?hero=N (1 to 4, default 1), then tell hero.js, as the review switch does. */
+(function () {
+  var n = new URLSearchParams(location.search).get("hero");
+  if (!/^[1-4]$/.test(n || "")) n = "1";
+  document.querySelectorAll('[data-pick="hero"]').forEach(function (b) { b.hidden = b.getAttribute("data-val") !== n; });
+  document.dispatchEvent(new Event("wf4-picks"));
+})();
+</script>
+<script src="hero.js" defer></script>
+</body>
+</html>
