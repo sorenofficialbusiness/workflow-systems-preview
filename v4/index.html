@@ -47,71 +47,11 @@
      To remove the switch after Jude's pick: keep the chosen block, delete the other three and drop its data-pick/hidden. -->
 <section class="hero" id="top" aria-label="Introduction">
 
-  <!-- 1. Wide lines: v1's layout across the full screen width, navy with a faint drafting grid -->
+  <!-- 1. Wide lines: navy with a drafting grid (full width); the text and the lines sit inside the header's 1200px column -->
   <div class="hv hv1" data-pick="hero" data-val="1">
-    <div class="hv-copy">
-      <h1 class="hv-h" id="hero-title-1">Custom operational systems that scale your business.</h1>
-      <p class="hv-line">We connect your intake, scheduling, payments and email into one system.</p>
-      <a class="hv-btn" href="#contact">Get in touch</a>
-    </div>
-    <svg class="hv-art" aria-hidden="true" focusable="false"></svg>
-  </div>
-
-  <!-- 2. Horizon: big headline, the lines run across the whole width below it, deep evergreen with a paper grain -->
-  <div class="hv hv2" data-pick="hero" data-val="2" hidden>
-    <div class="hv-top">
-      <h1 class="hv-h" id="hero-title-2">Custom operational systems that scale your business.</h1>
-      <div class="hv-side">
-        <p class="hv-line">We connect your intake, scheduling, payments and email into one system.</p>
-        <a class="hv-btn" href="#contact">Get in touch</a>
-      </div>
-    </div>
-    <svg class="hv-art" aria-hidden="true" focusable="false"></svg>
-  </div>
-
-  <!-- 3. Compact: v2's shape, four boxes wired into one system, blue-grey with the logo's broken ring behind -->
-  <div class="hv hv3" data-pick="hero" data-val="3" hidden>
-    <div class="hv3-in">
+    <div class="hv1-in">
       <div class="hv-copy">
-        <h1 class="hv-h" id="hero-title-3">Custom operational systems that scale your business.</h1>
-        <p class="hv-line">We connect your intake, scheduling, payments and email into one system.</p>
-        <a class="hv-btn" href="#contact">Get in touch</a>
-      </div>
-      <div class="hv3-art" aria-hidden="true">
-        <svg class="hv3-ring" viewBox="0 0 48 48" focusable="false">
-          <circle cx="24" cy="24" r="18" fill="none" stroke-width=".8" stroke-linecap="round" stroke-dasharray="23.2 14.5" transform="rotate(-187.4 24 24)"/>
-          <circle class="dot-g" cx="24" cy="6" r="1.05"/>
-          <circle cx="39.59" cy="33" r="1.05"/>
-          <circle cx="8.41" cy="33" r="1.05"/>
-        </svg>
-        <svg class="hv3-map" viewBox="0 0 600 400" focusable="false">
-          <g class="hv3-wires" fill="none">
-            <path pathLength="1" d="M176 58 C300 58 290 184 388 184"/>
-            <path pathLength="1" d="M176 154 C290 154 300 195 388 195"/>
-            <path pathLength="1" d="M176 246 C290 246 300 206 388 206"/>
-            <path pathLength="1" d="M176 342 C300 342 290 217 388 217"/>
-          </g>
-          <g class="hv3-src">
-            <g><rect x="6" y="30" width="170" height="56" rx="14"/><text x="30" y="65">Intake</text><circle cx="176" cy="58" r="4.5"/></g>
-            <g><rect x="6" y="126" width="170" height="56" rx="14"/><text x="30" y="161">Scheduling</text><circle cx="176" cy="154" r="4.5"/></g>
-            <g><rect x="6" y="218" width="170" height="56" rx="14"/><text x="30" y="253">Payments</text><circle cx="176" cy="246" r="4.5"/></g>
-            <g><rect x="6" y="314" width="170" height="56" rx="14"/><text x="30" y="349">Email</text><circle cx="176" cy="342" r="4.5"/></g>
-          </g>
-          <g class="hv3-sys">
-            <rect x="388" y="146" width="208" height="108" rx="20"/>
-            <circle cx="418" cy="200" r="6.5"/>
-            <text x="436" y="208">One system</text>
-          </g>
-        </svg>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4. Framed: a rounded panel inset from the page, navy blending into deep green, a soft light follows the cursor -->
-  <div class="hv hv4" data-pick="hero" data-val="4" hidden>
-    <div class="hv4-panel">
-      <div class="hv-copy">
-        <h1 class="hv-h" id="hero-title-4">Custom operational systems that scale your business.</h1>
+        <h1 class="hv-h" id="hero-title-1">Custom operational systems that scale your business.</h1>
         <p class="hv-line">We connect your intake, scheduling, payments and email into one system.</p>
         <a class="hv-btn" href="#contact">Get in touch</a>
       </div>
@@ -119,10 +59,90 @@
     </div>
   </div>
 
+  <!-- 2. Today, in one system: light mint, one app window rising from the bottom edge, tilting gently with the cursor -->
+  <div class="hv hv2" data-pick="hero" data-val="2" hidden>
+    <div class="hv2-in">
+      <div class="hv2-top">
+        <h1 class="hv-h" id="hero-title-2">Custom operational systems that scale your business.</h1>
+        <div class="hv2-side">
+          <p class="hv-line">We connect your intake, scheduling, payments and email into one system.</p>
+          <a class="hv-btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="hv2-stage" aria-hidden="true">
+        <div class="hv2-win">
+          <div class="w-bar">
+            <svg class="w-mark" viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="23.2 14.5" transform="rotate(-187.4 24 24)"/><circle cx="24" cy="6" r="4" fill="#3F8A2A"/><circle cx="39.59" cy="33" r="4" fill="currentColor"/><circle cx="8.41" cy="33" r="4" fill="currentColor"/></svg>
+            <span class="w-biz">Northside Physio</span>
+            <span class="w-date">Thursday 14 May</span>
+            <span class="w-av">NP</span>
+          </div>
+          <div class="w-body">
+            <ul class="w-nav">
+              <li class="on">Today</li><li>Intake</li><li>Scheduling</li><li>Payments</li><li>Email</li>
+            </ul>
+            <div class="w-main">
+              <p class="w-h">Today</p>
+              <div class="w-cols">
+                <div class="w-col w-sched">
+                  <p class="w-ch">Schedule</p>
+                  <div class="w-row"><span class="w-time">9:00</span><span class="w-who"><b>Dana Whitfield</b>First assessment</span><span class="w-tag ok">Paid</span></div>
+                  <div class="w-row"><span class="w-time">10:30</span><span class="w-who"><b>Marco Ruiz</b>Follow-up</span><span class="w-tag">Confirmed</span></div>
+                  <div class="w-row"><span class="w-time">1:00</span><span class="w-who"><b>Priya Shah</b>Sports massage</span><span class="w-tag">Confirmed</span></div>
+                  <div class="w-row"><span class="w-time">3:30</span><span class="w-who"><b>Sam Ortega</b>First assessment</span><span class="w-tag new">New</span></div>
+                </div>
+                <div class="w-col w-side">
+                  <p class="w-ch">Intake</p>
+                  <div class="w-item"><b>Sam Ortega</b><span>Website form, booked for 3:30</span></div>
+                  <p class="w-ch">Payments</p>
+                  <div class="w-item w-pay"><b>$480.00</b><span>Invoice 1042, Dana Whitfield</span><span class="w-tag ok">Paid</span></div>
+                  <p class="w-ch">Email</p>
+                  <div class="w-item"><b>6 reminders sent</b><span>For tomorrow's bookings</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hv2-note">
+          <span class="n-ic"><svg viewBox="0 0 20 20" focusable="false"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="n-tx"><b>Invoice 1042 paid</b>Receipt emailed to Dana</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. The working day: deep evergreen, the logo's broken ring as a day dial, the words inside it; the green dot follows the cursor round the day -->
+  <div class="hv hv3" data-pick="hero" data-val="3" hidden>
+    <div class="hv3-in">
+      <svg class="hv3-dial" viewBox="-720 -420 1440 840" aria-hidden="true" focusable="false">
+          <g class="hv3-ticks"><line class="h" x1="0.0" y1="-346.0" x2="0.0" y2="-360.0"/><line x1="45.2" y1="-343.0" x2="45.9" y2="-349.0"/><line x1="89.6" y1="-334.2" x2="91.1" y2="-340.0"/><line x1="132.4" y1="-319.7" x2="134.7" y2="-325.2"/><line class="h" x1="173.0" y1="-299.6" x2="180.0" y2="-311.8"/><line x1="210.6" y1="-274.5" x2="214.3" y2="-279.3"/><line x1="244.7" y1="-244.7" x2="248.9" y2="-248.9"/><line x1="274.5" y1="-210.6" x2="279.3" y2="-214.3"/><line class="h" x1="299.6" y1="-173.0" x2="311.8" y2="-180.0"/><line x1="319.7" y1="-132.4" x2="325.2" y2="-134.7"/><line x1="334.2" y1="-89.6" x2="340.0" y2="-91.1"/><line x1="343.0" y1="-45.2" x2="349.0" y2="-45.9"/><line class="h" x1="346.0" y1="-0.0" x2="360.0" y2="-0.0"/><line x1="343.0" y1="45.2" x2="349.0" y2="45.9"/><line x1="334.2" y1="89.6" x2="340.0" y2="91.1"/><line x1="319.7" y1="132.4" x2="325.2" y2="134.7"/><line class="h" x1="299.6" y1="173.0" x2="311.8" y2="180.0"/><line x1="274.5" y1="210.6" x2="279.3" y2="214.3"/><line x1="244.7" y1="244.7" x2="248.9" y2="248.9"/><line x1="210.6" y1="274.5" x2="214.3" y2="279.3"/><line class="h" x1="173.0" y1="299.6" x2="180.0" y2="311.8"/><line x1="132.4" y1="319.7" x2="134.7" y2="325.2"/><line x1="89.6" y1="334.2" x2="91.1" y2="340.0"/><line x1="45.2" y1="343.0" x2="45.9" y2="349.0"/><line class="h" x1="0.0" y1="346.0" x2="0.0" y2="360.0"/><line x1="-45.2" y1="343.0" x2="-45.9" y2="349.0"/><line x1="-89.6" y1="334.2" x2="-91.1" y2="340.0"/><line x1="-132.4" y1="319.7" x2="-134.7" y2="325.2"/><line class="h" x1="-173.0" y1="299.6" x2="-180.0" y2="311.8"/><line x1="-210.6" y1="274.5" x2="-214.3" y2="279.3"/><line x1="-244.7" y1="244.7" x2="-248.9" y2="248.9"/><line x1="-274.5" y1="210.6" x2="-279.3" y2="214.3"/><line class="h" x1="-299.6" y1="173.0" x2="-311.8" y2="180.0"/><line x1="-319.7" y1="132.4" x2="-325.2" y2="134.7"/><line x1="-334.2" y1="89.6" x2="-340.0" y2="91.1"/><line x1="-343.0" y1="45.2" x2="-349.0" y2="45.9"/><line class="h" x1="-346.0" y1="0.0" x2="-360.0" y2="0.0"/><line x1="-343.0" y1="-45.2" x2="-349.0" y2="-45.9"/><line x1="-334.2" y1="-89.6" x2="-340.0" y2="-91.1"/><line x1="-319.7" y1="-132.4" x2="-325.2" y2="-134.7"/><line class="h" x1="-299.6" y1="-173.0" x2="-311.8" y2="-180.0"/><line x1="-274.5" y1="-210.6" x2="-279.3" y2="-214.3"/><line x1="-244.7" y1="-244.7" x2="-248.9" y2="-248.9"/><line x1="-210.6" y1="-274.5" x2="-214.3" y2="-279.3"/><line class="h" x1="-173.0" y1="-299.6" x2="-180.0" y2="-311.8"/><line x1="-132.4" y1="-319.7" x2="-134.7" y2="-325.2"/><line x1="-89.6" y1="-334.2" x2="-91.1" y2="-340.0"/><line x1="-45.2" y1="-343.0" x2="-45.9" y2="-349.0"/></g>
+          <g class="hv3-ring"><circle class="ring" r="330" pathLength="113.1" stroke-dasharray="23.2 14.5" transform="rotate(-187.4)"/><circle class="mk" cx="285.8" cy="165.0" r="11"/><circle class="mk" cx="-285.8" cy="165.0" r="11"/></g>
+          <g class="hv3-evs"><g class="ev" data-a="277.5"><circle class="ev-d" cx="-327.2" cy="-43.1" r="7"/><text class="ev-t" x="-378.7" y="-55.9" text-anchor="end">9:15</text><text class="ev-l" x="-378.7" y="-33.9" text-anchor="end">New inquiry logged</text></g><g class="ev" data-a="330"><circle class="ev-d" cx="-165.0" cy="-285.8" r="7"/><text class="ev-t" x="-191.0" y="-336.8" text-anchor="end">11:00</text><text class="ev-l" x="-191.0" y="-314.8" text-anchor="end">Booking confirmed</text></g><g class="ev" data-a="67.5"><circle class="ev-d" cx="304.9" cy="-126.3" r="7"/><text class="ev-t" x="352.9" y="-152.2" text-anchor="start">2:15</text><text class="ev-l" x="352.9" y="-130.2" text-anchor="start">Invoice paid</text></g><g class="ev" data-a="165"><circle class="ev-d" cx="85.4" cy="318.8" r="7"/><text class="ev-t" x="98.9" y="371.0" text-anchor="start">5:30</text><text class="ev-l" x="98.9" y="393.0" text-anchor="start">Reminders emailed</text></g></g>
+          <circle class="hv3-now" cx="0" cy="-330" r="11"/>
+        </svg>
+      <div class="hv-copy">
+        <h1 class="hv-h" id="hero-title-3">Custom operational systems that scale your business.</h1>
+        <p class="hv-line">We connect your intake, scheduling, payments and email into one system.</p>
+        <a class="hv-btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Scale: typographic, pale sky blue; the headline's lines grow in size, and shift by depth with the cursor -->
+  <div class="hv hv4" data-pick="hero" data-val="4" hidden>
+    <div class="hv4-in">
+      <h1 class="hv-h" id="hero-title-4"><span class="ln ln1">Custom operational</span> <span class="ln ln2">systems that</span> <span class="ln ln3">scale your business<span class="stop">.</span></span></h1>
+      <div class="hv4-side">
+        <p class="hv-line">We connect your intake, scheduling, payments and email into one system.</p>
+        <a class="hv-btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+
 </section>
 <!-- HERO:END -->
 
-<!-- ============ 2. The problem: text left, a still diagram right (switch: problem=a|b|c) ============ -->
+<!-- ============ 2. The problem: text left, a still picture of how it runs today right (switch: problem=a|b|c, default a) ============ -->
 <section class="sec problem" id="problem" aria-labelledby="problem-title">
   <div class="wrap problem-grid">
     <div class="problem-text">
@@ -132,27 +152,8 @@
     </div>
 
     <div class="problem-art">
-      <!-- A: doesn't scale. Manual work climbs a step with every client; with a system it stays low. -->
-      <figure class="pfig pa" data-pick="problem" data-val="a">
-        <svg class="draw chart" viewBox="0 0 560 420" role="img" aria-labelledby="pa-t">
-          <title id="pa-t">As clients grow, hours on admin climb with spreadsheets and manual steps, and stay low with a system.</title>
-          <path class="axis" d="M64 26 V356 H540"/>
-          <path class="axis" d="M58 34 L64 24 L70 34"/>
-          <path class="axis" d="M532 350 L542 356 L532 362"/>
-          <text class="ax" x="76" y="32">Hours on admin</text>
-          <text class="ax" x="540" y="390" text-anchor="end">More clients</text>
-          <path class="manual" d="M64 334 H118 V306 H172 V270 H226 V236 H280 V196 H334 V160 H388 V118 H442 V84 H496 V52"/>
-          <text class="lbl" x="428" y="46" text-anchor="end">Spreadsheets and</text>
-          <text class="lbl" x="428" y="66" text-anchor="end">manual steps</text>
-          <path class="sys" d="M64 334 C200 330 360 324 508 316"/>
-          <circle class="sys-dot" cx="508" cy="316" r="6.5"/>
-          <text class="lbl sys-t" x="508" y="296" text-anchor="end">With a system</text>
-        </svg>
-        <figcaption>An illustration, not measured data.</figcaption>
-      </figure>
-
-      <!-- B: one booking's path today (a spaghetti diagram) -->
-      <figure class="pfig pb" data-pick="problem" data-val="b" hidden>
+      <!-- A: one booking's path today (the spaghetti diagram Jude picked, unchanged) -->
+      <figure class="pfig pb" data-pick="problem" data-val="a">
         <figcaption class="pfig-h">One booking’s path today</figcaption>
         <svg class="draw spag" viewBox="0 0 560 430" role="img" aria-labelledby="pb-t">
           <title id="pb-t">One booking goes from the inquiry to a spreadsheet, the calendar, a group text, an invoice, the bank app, and back to the spreadsheet.</title>
@@ -168,182 +169,116 @@
         </svg>
       </figure>
 
-      <!-- C: the phone, still, showing the scattered day -->
-      <figure class="pfig pc" data-pick="problem" data-val="c" hidden>
-        <div class="phone" role="img" aria-label="A phone lock screen full of scattered notifications: a missed call, which spreadsheet copy is current, a group text asking who has Saturday, and an email asking if the deposit came in.">
-          <div class="device" aria-hidden="true">
-            <span class="hw hw-a"></span><span class="hw hw-b"></span><span class="hw hw-d"></span>
-            <span class="screen">
-              <span class="wall"></span>
-              <span class="status"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="island"></span><span class="batt"><span class="batt-body"><i></i></span></span></span>
-              <span class="lock"><span class="lock-day">Tuesday</span><span class="lock-time">9:47</span></span>
-              <span class="pings">
-                <span class="note n1"><span class="app">Phone<em>9:41</em></span><b>Missed call</b><span class="msg">Unknown number. No voicemail.</span></span>
-                <span class="note n2"><span class="app">Spreadsheet<em>8:15</em></span><b>clients-final-v3.xlsx</b><span class="msg">Which copy is the current one?</span></span>
-                <span class="note n3"><span class="app">Group text<em>7:58</em></span><b>Who has Saturday?</b><span class="msg">Nobody has the schedule but you.</span></span>
-                <span class="note n4"><span class="app">Email<em>7:30</em></span><b>Did the deposit come in?</b><span class="msg">Client is asking.</span></span>
-              </span>
-              <span class="home-bar"></span>
-            </span>
+      <!-- B: one customer typed into five places by hand, and no two copies match -->
+      <figure class="pfig pcopy" data-pick="problem" data-val="b" hidden>
+        <figcaption class="pfig-h">One customer, typed into five places</figcaption>
+        <div class="copies" role="img" aria-label="One inquiry from Dana Reyes for June 14 is typed by hand into a spreadsheet, the calendar, an invoice, an email and a group text. Four of the five copies came out different: June 15 on the calendar, Rayes on the invoice, July 14 in the email, and Diana in the group text.">
+          <div class="cp-src" aria-hidden="true">
+            <span class="cp-place">Inquiry</span>
+            <span class="cp-val">Dana Reyes</span>
+            <span class="cp-val">June 14</span>
           </div>
+          <svg class="cp-fan" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 50 C55 50 45 10 100 10"/>
+            <path d="M0 50 C55 50 45 30 100 30"/>
+            <path d="M0 50 H100"/>
+            <path d="M0 50 C55 50 45 70 100 70"/>
+            <path d="M0 50 C55 50 45 90 100 90"/>
+          </svg>
+          <ul class="cp-list" aria-hidden="true">
+            <li><span class="cp-place">Spreadsheet</span><span class="cp-val">Dana Reyes, June 14</span></li>
+            <li><span class="cp-place">Calendar</span><span class="cp-val">Dana R., June <mark>15</mark></span></li>
+            <li><span class="cp-place">Invoice</span><span class="cp-val">Dana <mark>Rayes</mark>, June 14</span></li>
+            <li><span class="cp-place">Email</span><span class="cp-val">Dana Reyes, <mark>July</mark> 14</span></li>
+            <li><span class="cp-place">Group text</span><span class="cp-val"><mark>Diana</mark>, June 14</span></li>
+          </ul>
+        </div>
+        <p class="pfig-note">An illustration, not a real customer.</p>
+      </figure>
+
+      <!-- C: a week of workarounds (a work-week calendar filled with the same manual jobs) -->
+      <figure class="pfig pweek" data-pick="problem" data-val="c" hidden>
+        <figcaption class="pfig-h">A week of workarounds</figcaption>
+        <div class="wk" role="img" aria-label="A work week from Monday to Friday, nine to five, filled with manual jobs: copying inquiries into the spreadsheet, chasing deposits on three days, answering the group text, retyping invoices, fixing a double-booking, finding the current spreadsheet, and texting the team who has Saturday.">
+          <span class="wk-lines" aria-hidden="true"></span>
+          <span class="wk-day" style="grid-column:2">Mon</span>
+          <span class="wk-day" style="grid-column:3">Tue</span>
+          <span class="wk-day" style="grid-column:4">Wed</span>
+          <span class="wk-day" style="grid-column:5">Thu</span>
+          <span class="wk-day" style="grid-column:6">Fri</span>
+          <span class="wk-hr" style="grid-row:2">9</span>
+          <span class="wk-hr" style="grid-row:3">10</span>
+          <span class="wk-hr" style="grid-row:4">11</span>
+          <span class="wk-hr" style="grid-row:5">12</span>
+          <span class="wk-hr" style="grid-row:6">1</span>
+          <span class="wk-hr" style="grid-row:7">2</span>
+          <span class="wk-hr" style="grid-row:8">3</span>
+          <span class="wk-hr" style="grid-row:9">4</span>
+          <span class="wk-job" style="grid-column:2; grid-row:2 / 4">Copy inquiries into the sheet</span>
+          <span class="wk-job" style="grid-column:2; grid-row:7 / 8">Chase deposits</span>
+          <span class="wk-job" style="grid-column:3; grid-row:3 / 5">Answer the group text</span>
+          <span class="wk-job" style="grid-column:3; grid-row:6 / 8">Retype invoices</span>
+          <span class="wk-job" style="grid-column:4; grid-row:2 / 3">Chase deposits</span>
+          <span class="wk-job" style="grid-column:4; grid-row:4 / 6">Fix a double-booking</span>
+          <span class="wk-job" style="grid-column:5; grid-row:2 / 4">Find the current sheet</span>
+          <span class="wk-job" style="grid-column:6; grid-row:2 / 3">Chase deposits</span>
+          <span class="wk-job" style="grid-column:6; grid-row:5 / 7">Text the team who has Saturday</span>
+          <span class="wk-job" style="grid-column:6; grid-row:8 / 10">Copy inquiries into the sheet</span>
         </div>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- ============ 3. Services: navy band (switch: services=a|b|c) ============ -->
+<!-- ============ 3. Services: navy band, three clean panels; each opens a detail dialog (one design, no switch) ============ -->
 <section class="sec services" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <h2 class="sec-h" id="services-title">If it eats your week, it can be a system.</h2>
 
-    <!-- A: drawn panels (three tall panels, a line drawing in each) -->
-    <div class="sa" data-pick="services" data-val="a">
+    <div class="svc-grid">
       <article class="panel">
-        <h3>Custom workflow and automation systems</h3>
-        <svg class="art" viewBox="0 0 320 196" aria-hidden="true">
-          <text class="t" x="8" y="80">New customer</text>
-          <path class="sys" d="M10 98 H118"/>
-          <path d="M118 98 C176 98 176 30 236 30 H306"/>
-          <path d="M118 98 H306"/>
-          <path d="M118 98 C176 98 176 166 236 166 H306"/>
-          <circle class="sys-dot" cx="10" cy="98" r="5.5"/>
-          <circle class="end" cx="306" cy="30" r="4"/><circle class="end" cx="306" cy="98" r="4"/><circle class="end" cx="306" cy="166" r="4"/>
-          <text class="t" x="306" y="18" text-anchor="end">Spreadsheet</text>
-          <text class="t" x="306" y="86" text-anchor="end">Calendar</text>
-          <text class="t" x="306" y="154" text-anchor="end">Invoice</text>
-        </svg>
+        <h3><button class="svc-open" type="button" aria-haspopup="dialog" data-dialog="svc-1">Custom workflow and automation systems</button></h3>
         <p>Automated workflows, custom databases, and connections to tools like Google Sheets, CRMs and scheduling systems, built around how your business runs.</p>
+        <span class="svc-more" aria-hidden="true">Learn more<i class="svc-plus"></i></span>
       </article>
       <article class="panel">
-        <h3>Event and booking management</h3>
-        <svg class="art" viewBox="0 0 320 196" aria-hidden="true">
-          <path class="faint" d="M22 14 V182"/>
-          <path class="sys" d="M22 14 V182"/>
-          <circle class="sys-dot" cx="22" cy="14" r="6"/><circle class="sys-dot" cx="22" cy="70" r="6"/><circle class="sys-dot" cx="22" cy="126" r="6"/>
-          <circle class="ring" cx="22" cy="182" r="10"/><circle class="sys-dot" cx="22" cy="182" r="6"/>
-          <text class="t" x="46" y="19">Inquiry</text>
-          <text class="t" x="46" y="75">Date held</text>
-          <text class="t" x="46" y="131">Deposit paid</text>
-          <text class="t strong" x="46" y="187">Paid in full</text>
-        </svg>
+        <h3><button class="svc-open" type="button" aria-haspopup="dialog" data-dialog="svc-2">Event and booking management</button></h3>
         <p>Intake, scheduling and payment tracking for event and booking businesses, from first contact through payment collection.</p>
+        <span class="svc-more" aria-hidden="true">Learn more<i class="svc-plus"></i></span>
       </article>
       <article class="panel">
-        <h3>Business process optimization and support</h3>
-        <svg class="art" viewBox="0 0 320 196" aria-hidden="true">
-          <path d="M8 14 H56"/><path d="M14 32 H50"/><path d="M6 50 H58"/><path d="M12 68 H52"/><path d="M8 86 H56"/><path d="M16 104 H48"/><path d="M6 122 H58"/><path d="M12 140 H52"/><path d="M8 158 H56"/>
-          <path class="faint" d="M62 14 C120 14 120 50 170 50"/><path class="faint" d="M62 32 C110 32 120 50 170 50"/><path class="faint" d="M62 50 H170"/>
-          <path class="faint" d="M62 68 C110 68 120 86 170 86"/><path class="faint" d="M62 86 H170"/><path class="faint" d="M62 104 C110 104 120 86 170 86"/>
-          <path class="faint" d="M62 122 C110 122 120 122 170 122"/><path class="faint" d="M62 140 C110 140 120 122 170 122"/><path class="faint" d="M62 158 C120 158 120 122 170 122"/>
-          <path class="sys" d="M176 50 H250"/><path class="sys" d="M176 86 H250"/><path class="sys" d="M176 122 H250"/>
-          <path class="loop" d="M292 86 m-18 0 a18 18 0 1 1 18 18"/>
-          <path class="loop" d="M298 98 L291 104 L298 111"/>
-          <text class="t" x="292" y="138" text-anchor="middle">Monthly</text>
-          <text class="t" x="292" y="160" text-anchor="middle">support</text>
-        </svg>
+        <h3><button class="svc-open" type="button" aria-haspopup="dialog" data-dialog="svc-3">Business process optimization and support</button></h3>
         <p>We cut the inefficiencies and manual work out of how you run today, then keep your system running with monthly support plans.</p>
-      </article>
-    </div>
-
-    <!-- B: glimpses (a small light screen of the real thing on each panel) -->
-    <div class="sb" data-pick="services" data-val="b" hidden>
-      <article class="panel">
-        <div class="glimpse g-flow" aria-hidden="true">
-          <p class="g-h">Spreadsheet</p>
-          <div class="g-sheet"><span>Sam Ortiz</span><span>sam@example.com</span><span>June 14</span><span class="nw">Dana Reyes</span><span class="nw">dana@example.com</span><span class="nw">June 21</span></div>
-          <div class="g-pair">
-            <div class="g-tile"><p class="g-h">Calendar</p><p class="g-cal"><span>Sat 21</span><b>Dana Reyes</b></p></div>
-            <div class="g-tile"><p class="g-h">Invoice</p><p class="g-inv"><span>Bill to</span><b>Dana Reyes</b></p></div>
-          </div>
-        </div>
-        <h3>Custom workflow and automation systems</h3>
-        <p>Automated workflows, custom databases, and connections to tools like Google Sheets, CRMs and scheduling systems, built around how your business runs.</p>
-      </article>
-      <article class="panel">
-        <div class="glimpse g-book" aria-hidden="true">
-          <p class="g-name">Dana Reyes</p>
-          <p class="g-date">Saturday, June 21</p>
-          <div class="g-track"><span>Inquiry</span><span>Date held</span><span>Deposit paid</span><span class="cur">Paid in full</span></div>
-          <p class="g-pay"><span>Deposit</span><span>Balance</span></p>
-          <p class="g-status">Balance received</p>
-        </div>
-        <h3>Event and booking management</h3>
-        <p>Intake, scheduling and payment tracking for event and booking businesses, from first contact through payment collection.</p>
-      </article>
-      <article class="panel">
-        <div class="glimpse g-proc" aria-hidden="true">
-          <ol>
-            <li class="keep">Read the new inquiry</li>
-            <li class="auto">Copy it into the spreadsheet<em>Automatic</em></li>
-            <li class="auto">Check the calendar for the date<em>Automatic</em></li>
-            <li class="keep">Confirm the date with the client</li>
-            <li class="auto">Add the date to the calendar<em>Automatic</em></li>
-            <li class="auto">Type up the invoice<em>Automatic</em></li>
-            <li class="auto">Email the invoice<em>Automatic</em></li>
-            <li class="auto">Check whether they paid<em>Automatic</em></li>
-            <li class="keep">Look over the week’s bookings</li>
-          </ol>
-        </div>
-        <h3>Business process optimization and support</h3>
-        <p>We cut the inefficiencies and manual work out of how you run today, then keep your system running with monthly support plans.</p>
-      </article>
-      <p class="svc-note">An illustration of the idea, not a real customer.</p>
-    </div>
-
-    <!-- C: wide rows (text left, a large drawing right) -->
-    <div class="sc" data-pick="services" data-val="c" hidden>
-      <article class="panel row">
-        <div class="row-text">
-          <h3>Custom workflow and automation systems</h3>
-          <p>Automated workflows, custom databases, and connections to tools like Google Sheets, CRMs and scheduling systems, built around how your business runs.</p>
-        </div>
-        <svg class="art" viewBox="0 0 600 200" aria-hidden="true">
-          <text class="t" x="12" y="82">New customer</text>
-          <path class="sys" d="M14 100 H230"/>
-          <path d="M230 100 C330 100 330 28 430 28 H586"/>
-          <path d="M230 100 H586"/>
-          <path d="M230 100 C330 100 330 172 430 172 H586"/>
-          <circle class="sys-dot" cx="14" cy="100" r="6"/>
-          <circle class="end" cx="586" cy="28" r="4.5"/><circle class="end" cx="586" cy="100" r="4.5"/><circle class="end" cx="586" cy="172" r="4.5"/>
-          <text class="t" x="586" y="16" text-anchor="end">Spreadsheet</text>
-          <text class="t" x="586" y="88" text-anchor="end">Calendar</text>
-          <text class="t" x="586" y="160" text-anchor="end">Invoice</text>
-        </svg>
-      </article>
-      <article class="panel row">
-        <div class="row-text">
-          <h3>Event and booking management</h3>
-          <p>Intake, scheduling and payment tracking for event and booking businesses, from first contact through payment collection.</p>
-        </div>
-        <svg class="art" viewBox="0 0 600 200" aria-hidden="true">
-          <path class="sys" d="M24 92 H564"/>
-          <circle class="sys-dot" cx="24" cy="92" r="7"/><circle class="sys-dot" cx="204" cy="92" r="7"/><circle class="sys-dot" cx="384" cy="92" r="7"/>
-          <circle class="ring" cx="564" cy="92" r="12"/><circle class="sys-dot" cx="564" cy="92" r="7"/>
-          <text class="t" x="24" y="132" text-anchor="start">Inquiry</text>
-          <text class="t" x="204" y="132" text-anchor="middle">Date held</text>
-          <text class="t" x="384" y="132" text-anchor="middle">Deposit paid</text>
-          <text class="t strong" x="572" y="132" text-anchor="end">Paid in full</text>
-        </svg>
-      </article>
-      <article class="panel row">
-        <div class="row-text">
-          <h3>Business process optimization and support</h3>
-          <p>We cut the inefficiencies and manual work out of how you run today, then keep your system running with monthly support plans.</p>
-        </div>
-        <svg class="art" viewBox="0 0 600 200" aria-hidden="true">
-          <path d="M12 20 H74"/><path d="M20 40 H66"/><path d="M10 60 H76"/><path d="M18 80 H68"/><path d="M12 100 H74"/><path d="M22 120 H64"/><path d="M10 140 H76"/><path d="M18 160 H68"/><path d="M12 180 H74"/>
-          <path class="faint" d="M84 20 C170 20 180 60 270 60"/><path class="faint" d="M84 40 C160 40 180 60 270 60"/><path class="faint" d="M84 60 H270"/>
-          <path class="faint" d="M84 80 C160 80 180 100 270 100"/><path class="faint" d="M84 100 H270"/><path class="faint" d="M84 120 C160 120 180 100 270 100"/>
-          <path class="faint" d="M84 140 H270"/><path class="faint" d="M84 160 C160 160 180 140 270 140"/><path class="faint" d="M84 180 C170 180 180 140 270 140"/>
-          <path class="sys" d="M278 60 H420"/><path class="sys" d="M278 100 H420"/><path class="sys" d="M278 140 H420"/>
-          <path class="loop" d="M520 100 m-26 0 a26 26 0 1 1 26 26"/>
-          <path class="loop" d="M529 116 L519 126 L529 136"/>
-          <text class="t" x="520" y="160" text-anchor="middle">Monthly support</text>
-        </svg>
+        <span class="svc-more" aria-hidden="true">Learn more<i class="svc-plus"></i></span>
       </article>
     </div>
   </div>
+
+  <!-- Detail views: the old site's full description of each service (wording kept) -->
+  <dialog class="svc-dialog" id="svc-1" aria-labelledby="svc-1-t">
+    <div class="svc-d-in">
+      <button class="svc-x" type="button" aria-label="Close"><i aria-hidden="true"></i></button>
+      <h2 id="svc-1-t">Custom workflow and automation systems</h2>
+      <p>We design and build custom operational systems tailored to your business, including automated workflows, custom databases, and integration with tools like Google Sheets, CRMs, and scheduling systems. Eliminate manual processes and scale efficiently.</p>
+      <a class="btn svc-go" href="#contact">Get in touch</a>
+    </div>
+  </dialog>
+  <dialog class="svc-dialog" id="svc-2" aria-labelledby="svc-2-t">
+    <div class="svc-d-in">
+      <button class="svc-x" type="button" aria-label="Close"><i aria-hidden="true"></i></button>
+      <h2 id="svc-2-t">Event and booking management</h2>
+      <p>End-to-end intake, scheduling, and payment tracking systems designed specifically for event and booking businesses. Streamline your client journey from first contact through payment collection with integrated, automated workflows.</p>
+      <a class="btn svc-go" href="#contact">Get in touch</a>
+    </div>
+  </dialog>
+  <dialog class="svc-dialog" id="svc-3" aria-labelledby="svc-3-t">
+    <div class="svc-d-in">
+      <button class="svc-x" type="button" aria-label="Close"><i aria-hidden="true"></i></button>
+      <h2 id="svc-3-t">Business process optimization and support</h2>
+      <p>We optimize your existing operations to eliminate inefficiencies and reduce manual work, plus provide ongoing system support and maintenance through monthly support plans. We also help with business continuity and transition planning for sale, retirement, or unexpected events.</p>
+      <a class="btn svc-go" href="#contact">Get in touch</a>
+    </div>
+  </dialog>
 </section>
 
 <!-- ============ 4. Questions: a normal collapse list ============ -->

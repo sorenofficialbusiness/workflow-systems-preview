@@ -1,6 +1,6 @@
 /* Workflow Systems Group v4: hero motion for the four variants. Plain JS, no libraries.
-   Rules (Jude): draw in once on load (about 2.5 s), then move only in answer to the cursor
-   (variant 1 keeps one slow green dot on the system line). Reduced motion: the final still picture.
+   Rules (Jude): draw in or settle once on load, then move only in answer to the cursor
+   (variant 1 keeps one slow green dot on the system line). 1 lines, 2 app window tilt, 3 day dial, 4 type depth. Reduced motion: the final still picture.
    Paused when the hero is off screen or the tab is hidden. A finger drag acts like the cursor (touch-action: pan-y).
    Only the visible variant runs; it re-initialises on the review switch's "wf4-picks" event. */
 (function () {
@@ -213,111 +213,109 @@
     };
   }
 
-  function gutterOf(node) { return parseFloat(getComputedStyle(node).paddingLeft) || 24; }
+  /* Settle once: add .is-in two frames after start so the CSS transition runs (at once with reduced motion). */
+  function settle(root) {
+    root.classList.remove("is-in");
+    if (RM.matches) { root.classList.add("is-in"); return function () {}; }
+    var r1 = 0, r2 = 0;
+    r1 = requestAnimationFrame(function () { r2 = requestAnimationFrame(function () { root.classList.add("is-in"); }); });
+    return function () { cancelAnimationFrame(r1); cancelAnimationFrame(r2); };
+  }
+
+  /* Follow the cursor gently: the pointer over `area` gives a target, a spring eases toward it, apply(cur) draws.
+     target(e, rect) -> object of numbers; rest() -> the resting object. Leaving the area eases back to rest. */
+  function follow(area, target, rest, apply, ease) {
+    var cur = rest(), tgt = rest(), listeners = [], k0 = ease || 0.9;
+    var lp = loop(area, function (dt) {
+      var k = 1 - Math.pow(k0, dt * 60), moving = false;
+      for (var key in tgt) {
+        var d = tgt[key] - cur[key];
+        if (key === "ang") d = ((d % 360) + 540) % 360 - 180;   // shortest way round
+        cur[key] += d * k;
+        if (Math.abs(d) > 0.01) moving = true;
+      }
+      if (!moving) for (var q in tgt) cur[q] = tgt[q];
+      apply(cur, tgt);
+      return moving;
+    });
+    function on(t, ty, fn) { t.addEventListener(ty, fn); listeners.push([t, ty, fn]); }
+    on(area, "pointermove", function (e) { var t = target(e, area.getBoundingClientRect(), cur); if (t) { tgt = t; lp.kick(); } });
+    function back() { tgt = rest(); lp.kick(); }
+    on(area, "pointerleave", back);
+    on(area, "pointercancel", back);
+    apply(cur, tgt);
+    return { kick: lp.kick, stop: function () { lp.stop(); listeners.forEach(function (l) { l[0].removeEventListener(l[1], l[2]); }); } };
+  }
+  function norm(e, r) { return { x: clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1), y: clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1) }; }
 
   var INIT = {
-    /* 1. Wide lines: v1's picture stretched to the right edge, bend, one slow green dot. */
+    /* 1. Wide lines: the lines end at the column's right edge (the header's Contact button), bend, one slow green dot. */
     "1": function (root) {
       var svg = root.querySelector(".hv-art");
-      var gut = gutterOf(root);
       return lineArt(root, svg, {
         bend: true, dot: true, meet: true,
         geom: function (W, H) {
-          var narrow = W < 560, x1 = W - (narrow ? gut : Math.max(gut, 40)), mid = H / 2;
+          var narrow = W < 560, x1 = W - 16, mid = H / 2;
           var spread = H - (narrow ? 70 : 120);
           return {
             x0: 2, x1: x1, mergeT: 0.82, loose: 0,
             startY: function (i) { return mid - spread / 2 + (i * spread) / 8; },
             endY: function (i) { return mid - 28 + i * 7; },
-            lblX: 2, endX: x1 + 6, endLblY: mid - 52, node: true
+            lblX: 2, endX: W, endLblY: mid - 52, node: true
           };
         }
       });
     },
-    /* 2. Horizon: loose at the left edge, one line at the right edge. */
+    /* 2. Today, in one system: the window settles up once, then tilts a few degrees toward the cursor;
+          the "paid" notice sits nearer, so it shifts a little more. */
     "2": function (root) {
-      var svg = root.querySelector(".hv-art");
-      var gut = parseFloat(getComputedStyle(root.querySelector(".hv-top")).paddingLeft) || 24;
-      return lineArt(root, svg, {
-        bend: true, dot: false, meet: false,
-        geom: function (W, H) {
-          var top = Math.max(48, H * 0.16), bot = H - Math.max(22, H * 0.08), endY = H * 0.6;
-          return {
-            x0: -4, x1: W + 4, mergeT: 0.74, loose: Math.min(16, H * 0.04),
-            startY: function (i) { return top + (i * (bot - top)) / 8; },
-            endY: function () { return endY; },
-            lblX: gut, endX: W - gut, endLblY: endY - 20, node: false
-          };
-        }
+      var win = root.querySelector(".hv2-win"), note = root.querySelector(".hv2-note");
+      var undo = settle(root);
+      if (RM.matches) return { stop: undo };
+      var f = follow(root, function (e, r) { return norm(e, r); }, function () { return { x: 0, y: 0 }; }, function (c) {
+        win.style.setProperty("--rx", (-c.y * 2.2).toFixed(2) + "deg");
+        win.style.setProperty("--ry", (c.x * 3.2).toFixed(2) + "deg");
+        note.style.setProperty("--nx", (c.x * 16).toFixed(1) + "px");
+        note.style.setProperty("--ny", (c.y * 10).toFixed(1) + "px");
       });
+      return { stop: function () { undo(); f.stop(); } };
     },
-    /* 3. Compact: draw in by CSS, then the wire nearest the cursor lights up green. */
+    /* 3. The working day: the ring settles once; then the green dot glides round the ring toward the cursor
+          and the event nearest to it lights up. Leaving: back to the top. */
     "3": function (root) {
-      var map = root.querySelector(".hv3-map");
-      var wires = Array.prototype.slice.call(root.querySelectorAll(".hv3-wires path"));
-      var boxes = Array.prototype.slice.call(root.querySelectorAll(".hv3-src > g"));
-      var raf = 0, listeners = [];
-      requestAnimationFrame(function () { raf = requestAnimationFrame(function () { root.classList.add("is-in"); }); });
-      if (RM.matches) { root.classList.add("is-in"); return { stop: function () { cancelAnimationFrame(raf); } }; }
-      var samples = wires.map(function (p) {
-        var len = p.getTotalLength(), s = [];
-        for (var i = 0; i <= 24; i++) { var q = p.getPointAtLength((i / 24) * len); s.push([q.x, q.y]); }
-        return s;
-      });
-      var litI = -1;
-      function light(i) {
-        if (i === litI) return;
-        litI = i;
-        wires.forEach(function (w, k) { w.classList.toggle("lit", k === i); });
-        boxes.forEach(function (b, k) { b.classList.toggle("lit", k === i); });
+      var svg = root.querySelector(".hv3-dial"), now = root.querySelector(".hv3-now");
+      var evs = Array.prototype.slice.call(root.querySelectorAll(".hv3-evs .ev")).map(function (g) { return { g: g, a: parseFloat(g.getAttribute("data-a")) }; });
+      var R = 330, undo = settle(root);
+      function place(c) {
+        var a = c.ang * Math.PI / 180;
+        now.setAttribute("cx", (R * Math.sin(a)).toFixed(1));
+        now.setAttribute("cy", (-R * Math.cos(a)).toFixed(1));
+        var A = ((c.ang % 360) + 360) % 360;
+        evs.forEach(function (ev) { var d = Math.abs(((ev.a - A) % 360 + 540) % 360 - 180); ev.g.classList.toggle("on", d < 16); });
       }
-      function move(e) {
-        var m = map.getScreenCTM();
-        if (!m) return;
-        var pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()), best = -1, bd = Infinity;
-        samples.forEach(function (s, k) {
-          s.forEach(function (q) { var d = (q[0] - pt.x) * (q[0] - pt.x) + (q[1] - pt.y) * (q[1] - pt.y); if (d < bd) { bd = d; best = k; } });
-        });
-        light(best);
-      }
-      function on(t, ty, fn) { t.addEventListener(ty, fn); listeners.push([t, ty, fn]); }
-      on(root, "pointermove", move);
-      on(root, "pointerleave", function () { light(-1); });
-      on(root, "pointercancel", function () { light(-1); });
-      return { stop: function () { cancelAnimationFrame(raf); light(-1); listeners.forEach(function (l) { l[0].removeEventListener(l[1], l[2]); }); } };
+      if (RM.matches) { place({ ang: 0 }); return { stop: undo }; }
+      var f = follow(root.querySelector(".hv3-in"), function (e, r, cur) {
+        var sr = svg.getBoundingClientRect(), cx = sr.left + sr.width / 2, cy = sr.top + sr.height / 2;
+        var dx = e.clientX - cx, dy = e.clientY - cy;
+        if (dx * dx + dy * dy < 70 * 70) return null;        // over the middle of the words: hold still
+        var t = Math.atan2(dx, -dy) * 180 / Math.PI;
+        return { ang: cur.ang + (((t - cur.ang) % 360) + 540) % 360 - 180 };
+      }, function () { return { ang: 0 }; }, place, 0.93);
+      return { stop: function () { undo(); f.stop(); } };
     },
-    /* 4. Framed: compact lines (still after the draw-in) and a soft light that follows the cursor. */
+    /* 4. Scale: the three lines settle in once, smallest first; then they shift with the cursor by depth
+          (the biggest line is nearest, so it moves most). */
     "4": function (root) {
-      var panel = root.querySelector(".hv4-panel"), svg = root.querySelector(".hv-art");
-      var art = lineArt(panel, svg, {
-        bend: false, dot: false, meet: false,
-        geom: function (W, H) {
-          var x1 = W - 8, mid = H / 2, spread = H - 70;
-          return {
-            x0: 2, x1: x1, mergeT: 0.86, loose: 0,
-            startY: function (i) { return mid - spread / 2 + (i * spread) / 8; },
-            endY: function (i) { return mid - 24 + i * 6; },
-            lblX: 2, endX: x1 + 6, endLblY: mid - 46, node: true
-          };
-        }
+      var lns = Array.prototype.slice.call(root.querySelectorAll(".ln")), depth = [3, 6, 10];
+      var undo = settle(root);
+      if (RM.matches) return { stop: undo };
+      var f = follow(root, function (e, r) { return norm(e, r); }, function () { return { x: 0, y: 0 }; }, function (c) {
+        lns.forEach(function (l, i) {
+          l.style.setProperty("--px", (c.x * depth[i]).toFixed(1) + "px");
+          l.style.setProperty("--py", (c.y * depth[i] * 0.45).toFixed(1) + "px");
+        });
       });
-      if (RM.matches) return art;
-      var L = { x: -1, y: -1, tx: -1, ty: -1 }, listeners = [];
-      function home() { var r = panel.getBoundingClientRect(); return [r.width * 0.72, r.height * 0.5]; }
-      var lp = loop(panel, function (dt) {
-        if (L.x < 0) { var h = home(); L.x = h[0]; L.y = h[1]; if (L.tx < 0) { L.tx = h[0]; L.ty = h[1]; } }
-        var k = 1 - Math.pow(0.9, dt * 60);
-        L.x += (L.tx - L.x) * k; L.y += (L.ty - L.y) * k;
-        panel.style.setProperty("--lx", L.x.toFixed(1) + "px");
-        panel.style.setProperty("--ly", L.y.toFixed(1) + "px");
-        return Math.abs(L.tx - L.x) > 0.5 || Math.abs(L.ty - L.y) > 0.5;
-      });
-      function on(t, ty, fn) { t.addEventListener(ty, fn); listeners.push([t, ty, fn]); }
-      on(panel, "pointermove", function (e) { var r = panel.getBoundingClientRect(); L.tx = e.clientX - r.left; L.ty = e.clientY - r.top; lp.kick(); });
-      function back() { var h = home(); L.tx = h[0]; L.ty = h[1]; lp.kick(); }
-      on(panel, "pointerleave", back);
-      on(panel, "pointercancel", back);
-      return { stop: function () { art.stop(); lp.stop(); listeners.forEach(function (l) { l[0].removeEventListener(l[1], l[2]); }); } };
+      return { stop: function () { undo(); f.stop(); } };
     }
   };
 

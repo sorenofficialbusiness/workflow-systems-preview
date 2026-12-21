@@ -1,25 +1,20 @@
-/* Review switch for v4: lets Jude pick between design options (hero, problem, services).
+/* Review switch for v4: lets Jude pick between design options (hero, problem). Services is one design (Jude, 21 Dec).
    Query string wins, then localStorage ("wf4-picks"), then the recommended default. ?panel=off hides the pill.
    TO REMOVE after the picks: see REDESIGN-V4.md (hard-code the picks, delete the other [data-pick] blocks,
    this file, its <script> tag and the .rv-* CSS). */
 (function () {
-  var KEY = "wf4-picks";
+  var KEY = "wf4-picks", REV = 2;
   var SECTIONS = [
     { key: "hero", title: "Landing section (hero)", def: "1", opts: [
-      ["1", "Wide lines", "Full screen width on navy with a faint drafting grid. The nine lines run to the right edge into One system and bend away from your cursor."],
-      ["2", "Horizon", "Deep evergreen. A big headline at the top; the lines run across the whole screen below it, loose at the left, one line at the right."],
-      ["3", "Compact", "A shorter band on soft blue-grey, so the next section shows. Four labelled boxes wired into One system; the wire nearest the cursor lights up."],
-      ["4", "Framed", "The hero on a large rounded panel, navy blending into deep green. A soft light follows the cursor."]
+      ["1", "Wide lines", "Navy with a drafting grid. Loose lines pull into one system and bend away from the cursor. Text and lines sit in the header's column."],
+      ["2", "Today, in one system", "Light mint. A calm app window shows today's bookings, a logged inquiry, a paid invoice and reminder emails. It tilts gently with the cursor."],
+      ["3", "The working day", "Deep evergreen. The logo's ring becomes a day dial with the words inside. The green dot follows the cursor round the day and lights the nearest event."],
+      ["4", "Scale", "Pale sky blue, type-led. The headline's lines grow in size so the words scale. They shift gently by depth with the cursor."]
     ] },
     { key: "problem", title: "The problem (under the hero)", def: "a", opts: [
-      ["a", "Doesn't scale chart", "Text left. Right: as clients grow, spreadsheets and manual steps climb a step at a time; with a system the line stays low."],
-      ["b", "One booking's path", "Text left. Right: one booking's tangled route between six stops (a spaghetti diagram)."],
-      ["c", "The phone", "Text left. Right: v3's phone, still, showing the scattered day."]
-    ] },
-    { key: "services", title: "Services (navy band)", def: "a", opts: [
-      ["a", "Drawn panels", "S3's three tall panels, each with a line drawing of the service in the middle."],
-      ["b", "Glimpses", "Each panel opens with a small light screen of the real thing: the spreadsheet, the booking card, the 9-step list."],
-      ["c", "Wide rows", "The three services stacked as wide panels, text left and a large drawing right."]
+      ["a", "One booking's path", "Text left. Right: one booking's tangled route between six stops: inquiry, spreadsheet, calendar, group text, invoice, bank app. The one you picked, unchanged."],
+      ["b", "Five copies", "Text left. Right: one customer typed by hand into five places (spreadsheet, calendar, invoice, email, group text), and four of the copies came out different."],
+      ["c", "A week of workarounds", "Text left. Right: a Monday-to-Friday calendar filled with the same manual jobs: copy inquiries, chase deposits, retype invoices, fix a double-booking."]
     ] }
   ];
   var DEF = {}; SECTIONS.forEach(function (s) { DEF[s.key] = s.def; });
@@ -27,13 +22,14 @@
   function load() {
     var p = {}, saved = {}, q = {};
     try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+    if (saved.r !== REV) delete saved.problem; // round-1 problem letters meant other diagrams
     try { new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); } catch (e) {}
     SECTIONS.forEach(function (s) {
       p[s.key] = valid(s.key, q[s.key]) ? q[s.key] : valid(s.key, saved[s.key]) ? saved[s.key] : s.def;
     });
     return p;
   }
-  function save(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
+  function save(p) { var o = JSON.parse(JSON.stringify(p)); o.r = REV; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
   var picks = load();
   save(picks);
   var root = document.documentElement;
