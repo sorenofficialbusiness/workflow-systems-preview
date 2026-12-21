@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en-US" data-font="2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Custom Operational Systems for Small Businesses | Workflow Systems Group</title>
+  <meta name="description" content="Workflow Systems Group designs and builds custom operational systems for small businesses: workflow automation, event and booking management, and process optimization with ongoing support.">
+  <meta name="theme-color" content="#12203A">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="font-link" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ Header (no scroll progress line, by Jude's ruling) ============ -->
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top" aria-label="Workflow Systems Group, back to top">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="23.2 14.5" transform="rotate(-187.4 24 24)"/>
+        <circle cx="24" cy="6" r="3.4" fill="var(--green)"/>
+        <circle cx="39.59" cy="33" r="3.4" fill="currentColor"/>
+        <circle cx="8.41" cy="33" r="3.4" fill="currentColor"/>
+      </svg>
+      <span class="brand-word">Workflow<span>Systems Group</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn-small" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 1. Hero: v1 layout, one headline, one line, one button ============ -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title">Custom operational systems that scale your business.</h1>
+      <p class="lede">We connect your intake, scheduling, payments and email into one system.</p>
+      <a class="btn" href="#contact">Tell us where your week goes</a>
+    </div>
+    <figure class="hero-art" aria-hidden="true">
+      <svg id="flow" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet"></svg>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 2. The problem: one centred idea (switch: problem=a|b|c) ============ -->
+<section class="sec problem" id="problem" aria-label="Why a system">
+  <div class="wrap">
+
+    <!-- A: one phone, tap to flip from scattered to connected -->
+    <div class="pa" data-pick="problem" data-val="a">
+      <h2 class="pa-line">We turn scattered processes into clean, connected systems.</h2>
+      <div class="pa-phone" id="pa-phone" data-state="before">
+        <button type="button" class="device" id="pa-device" aria-label="Show the phone with a system">
+          <span class="hw hw-a"></span><span class="hw hw-b"></span><span class="hw hw-d"></span>
+          <span class="screen">
+            <span class="wall"></span>
+            <span class="status"><span class="sig"><i></i><i></i><i></i><i></i></span><span class="island"></span><span class="batt"><span class="batt-body"><i></i></span></span></span>
+            <span class="lock">
+              <span class="lock-day"><span class="b4">Tuesday</span><span class="af">Wednesday</span></span>
+              <span class="lock-time"><span class="b4">9:47</span><span class="af">7:00</span></span>
+            </span>
+            <span class="pings">
+              <span class="note n1"><span class="app">Phone<em>9:41</em></span><b>Missed call</b><span class="msg">Unknown number. No voicemail.</span></span>
+              <span class="note n2"><span class="app">Spreadsheet<em>8:15</em></span><b>clients-final-v3.xlsx</b><span class="msg">Which copy is the current one?</span></span>
+              <span class="note n3"><span class="app">Group text<em>7:58</em></span><b>Who has Saturday?</b><span class="msg">Nobody has the schedule but you.</span></span>
+              <span class="note n4"><span class="app">Email<em>7:30</em></span><b>Did the deposit come in?</b><span class="msg">Client is asking.</span></span>
+            </span>
+            <span class="sorted">
+              <span class="sorted-h">Handled by your system</span>
+              <span class="stack"><span><b>Client intake</b>Every inquiry logged</span><i class="ok"></i></span>
+              <span class="stack"><span><b>Scheduling</b>Everyone knows where to be</span><i class="ok"></i></span>
+              <span class="stack"><span><b>Payments</b>Tracked from deposit to paid</span><i class="ok"></i></span>
+              <span class="stack"><span><b>Reporting</b>One source of truth</span><i class="ok"></i></span>
+            </span>
+            <span class="home-bar"></span>
+          </span>
+        </button>
+      </div>
+      <div class="seg" role="group" aria-label="Show the phone">
+        <button type="button" data-set="before" aria-pressed="true">Scattered</button>
+        <button type="button" data-set="after" aria-pressed="false">Connected</button>
+      </div>
+    </div>
+
+    <!-- B: three messy spreadsheet tabs stack into one clean table -->
+    <div class="pb" data-pick="problem" data-val="b" hidden>
+      <h2 class="pb-line">Most small businesses are held together with spreadsheets, workarounds and manual processes that don’t scale.</h2>
+      <div class="pb-stage" id="pb-stage" data-state="before">
+        <div class="sheet sh1" aria-hidden="true">
+          <p class="sheet-tab">clients-final.xlsx</p>
+          <div class="sheet-rows"><span>Sam O.</span><span>June 14?</span><span class="bad">unpaid??</span><span>Lee Park</span><span>—</span><span>check</span><span>Sam Ortiz</span><span>6/14</span><span class="bad">see v2</span></div>
+        </div>
+        <div class="sheet sh2" aria-hidden="true">
+          <p class="sheet-tab">clients-final-v2.xlsx</p>
+          <div class="sheet-rows"><span>Dana R</span><span>TBD</span><span>deposit?</span><span>Lee P.</span><span>5/30</span><span class="bad">ask</span><span>S. Ortiz</span><span>Jun 14</span><span>paid</span></div>
+        </div>
+        <div class="sheet sh3" aria-hidden="true">
+          <p class="sheet-tab">clients copy (3).xlsx</p>
+          <div class="sheet-rows"><span>Dana Reyes</span><span>June 21</span><span class="bad">#REF!</span><span>Lee</span><span>May 30</span><span>paid?</span><span>Sam</span><span>—</span><span>—</span></div>
+        </div>
+        <div class="clean">
+          <p class="clean-h">Clients</p>
+          <table>
+            <thead><tr><th scope="col">Client</th><th scope="col">Date</th><th scope="col">Payment</th></tr></thead>
+            <tbody>
+              <tr><td>Lee Park</td><td>May 30</td><td><span class="tag ok">Paid</span></td></tr>
+              <tr><td>Sam Ortiz</td><td>June 14</td><td><span class="tag ok">Paid</span></td></tr>
+              <tr><td>Dana Reyes</td><td>June 21</td><td><span class="tag due">Deposit paid</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="seg" role="group" aria-label="Show the spreadsheets">
+        <button type="button" data-set="before" aria-pressed="true">Three copies</button>
+        <button type="button" data-set="after" aria-pressed="false">One system</button>
+      </div>
+    </div>
+
+    <!-- C: words only -->
+    <div class="pc" data-pick="problem" data-val="c" hidden>
+      <h2 class="pc-line">Most small businesses don’t fail because of lack of effort. They fail because their operations are held together with spreadsheets, workarounds and manual processes that don’t scale.</h2>
+      <p class="pc-turn">Workflow Systems Group was built to fix that.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 3. Services (switch: services=i1|i2|i3|s1|s2|s3) ============ -->
+<section class="sec services" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <h2 class="sec-h" id="services-title">If it eats your week, it can be a system.</h2>
+
+    <!-- I1: three columns on one sheet, each with one full-screen example -->
+    <div class="i1" data-pick="services" data-val="i1">
+      <article class="i1-col">
+        <h3>Custom workflow and automation systems</h3>
+        <p>Automated workflows, custom databases, and connections to tools like Google Sheets, CRMs and scheduling systems, built around how your business runs.</p>
+        <button type="button" class="see" data-example="flow">See an example</button>
+      </article>
+      <article class="i1-col">
+        <h3>Event and booking management</h3>
+        <p>Intake, scheduling and payment tracking for event and booking businesses, from first contact through payment collection.</p>
+        <button type="button" class="see" data-example="book">See an example</button>
+      </article>
+      <article class="i1-col">
+        <h3>Business process optimization and support</h3>
+        <p>We cut the inefficiencies and manual work out of how you run today, then keep your system running with monthly support plans.</p>
+        <button type="button" class="see" data-example="proc">See an example</button>
+      </article>
+    </div>
+
+    <!-- I2: before / with a system, per service -->
+    <div class="i2" data-pick="services" data-val="i2" hidden>
+      <article class="i2-row" data-state="before">
+        <div class="i2-text">
+          <h3>Custom workflow and automation systems</h3>
+          <p>Automated workflows, custom databases, and connections to tools like Google Sheets, CRMs and scheduling systems, built around how your business runs.</p>
+          <div class="seg seg-sm" role="group" aria-label="Workflow example">
+            <button type="button" data-set="before" aria-pressed="true">Before</button>
+            <button type="button" data-set="after" aria-pressed="false">With a system</button>
+          </div>
+        </div>
+        <div class="i2-vis">
+          <div class="ba b4">
+            <p class="ba-h">One new customer, typed three times</p>
+            <ul class="ba-list"><li><span>Spreadsheet</span><em>typed by hand</em></li><li><span>Calendar</span><em>typed by hand</em></li><li><span>Invoice</span><em>typed by hand</em></li></ul>
+          </div>
+          <div class="ba af">
+            <p class="ba-h">Typed once, filled in everywhere</p>
+            <ul class="ba-list"><li><span>Spreadsheet</span><i class="ok"></i></li><li><span>Calendar</span><i class="ok"></i></li><li><span>Invoice</span><i class="ok"></i></li></ul>
+          </div>
+        </div>
+      </article>
+      <article class="i2-row" data-state="before">
+        <div class="i2-text">
+          <h3>Event and booking management</h3>
+          <p>Intake, scheduling and payment tracking for event and booking businesses, from first contact through payment collection.</p>
+          <div class="seg seg-sm" role="group" aria-label="Booking example">
+            <button type="button" data-set="before" aria-pressed="true">Before</button>
+            <button type="button" data-set="after" aria-pressed="false">With a system</button>
+          </div>
+        </div>
+        <div class="i2-vis">
+          <div class="ba b4">
+            <p class="ba-h">Where does this booking stand?</p>
+            <ul class="ba-list"><li><span>Date</span><em>in a text thread</em></li><li><span>Deposit</span><em>check the bank</em></li><li><span>Balance</span><em>not sure</em></li></ul>
+          </div>
+          <div class="ba af">
+            <p class="ba-h">One card shows it</p>
+            <div class="mini-track"><span class="on">Inquiry</span><span class="on">Date held</span><span class="on">Deposit paid</span><span class="on cur">Paid in full</span></div>
+            <p class="mini-note"><span>Dana Reyes, June 21</span><b>Paid in full</b></p>
+          </div>
+        </div>
+      </article>
+      <article class="i2-row" data-state="before">
+        <div class="i2-text">
+          <h3>Business process optimization and support</h3>
+          <p>We cut the inefficiencies and manual work out of how you run today, then keep your system running with monthly support plans.</p>
+          <div class="seg seg-sm" role="group" aria-label="Process example">
+            <button type="button" data-set="before" aria-pressed="true">Before</button>
+            <button type="button" data-set="after" aria-pressed="false">With a system</button>
+          </div>
+        </div>
+        <div class="i2-vis">
+          <div class="ba b4">
+            <p class="ba-h">Booking one client: 9 manual steps</p>
+            <ol class="ba-steps"><li>Read the inquiry</li><li>Copy it to the sheet</li><li>Check the calendar</li><li>Confirm the date</li><li>Add it to the calendar</li><li>Type the invoice</li><li>Email the invoice</li><li>Check for payment</li><li>Review the week</li></ol>
+          </div>
+          <div class="ba af">
+            <p class="ba-h">3 steps left, kept running by a monthly support plan</p>
+            <ol class="ba-steps big"><li>Read the inquiry</li><li>Confirm the date</li><li>Review the week</li></ol>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- I3: one big stage, stepped with Next -->
+    <div class="i3" data-pick="services" data-val="i3" hidden>
+      <div class="i3-stage" id="i3">
+        <div class="i3-text">
+          <p class="i3-count" id="i3-count">Service 1 of 3</p>
+          <h3 id="i3-title">Custom workflow and automation systems</h3>
+          <p id="i3-desc">Automated workflows, custom databases, and connections to tools like Google Sheets, CRMs and scheduling systems, built around how your business runs.</p>
+        </div>
+        <div class="i3-vis" id="i3-vis"></div>
+        <div class="i3-foot">
+          <p class="cap" id="i3-cap" aria-live="polite"></p>
+          <div class="stepper">
+            <span class="dots" id="i3-dots" aria-hidden="true"></span>
+            <button type="button" class="btn-line" id="i3-back">Back</button>
+            <button type="button" class="btn" id="i3-next">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S1: large numbered rows (static) -->
+    <div class="s1" data-pick="services" data-val="s1" hidden>
+      <article class="s1-row"><span class="s1-n" aria-hidden="true">1</span><h3>Custom workflow and automation systems</h3><p>Automated workflows, custom databases, and connections to tools like Google Sheets, CRMs and scheduling systems, built around how your business runs.</p></article>
+      <article class="s1-row"><span class="s1-n" aria-hidden="true">2</span><h3>Event and booking management</h3><p>Intake, scheduling and payment tracking for event and booking businesses, from first contact through payment collection.</p></article>
+      <article class="s1-row"><span class="s1-n" aria-hidden="true">3</span><h3>Business process optimization and support</h3><p>We cut the inefficiencies and manual work out of how you run today, then keep your system running with monthly support plans.</p></article>
+    </div>
+
+    <!-- S2: three columns with line drawings in the hero style (static) -->
+    <div class="s2" data-pick="services" data-val="s2" hidden>
+      <article class="s2-col">
+        <svg class="s2-art" viewBox="0 0 240 140" aria-hidden="true">
+          <path d="M6 70 H86"/><path d="M86 70 C130 70 130 22 170 22 H232"/><path class="g" d="M86 70 H232"/><path d="M86 70 C130 70 130 118 170 118 H232"/>
+          <circle class="dot" cx="86" cy="70" r="5"/><circle cx="232" cy="22" r="4"/><circle class="dotg" cx="232" cy="70" r="4"/><circle cx="232" cy="118" r="4"/>
+        </svg>
+        <h3>Custom workflow and automation systems</h3>
+        <p>Automated workflows, custom databases, and connections to tools like Google Sheets, CRMs and scheduling systems, built around how your business runs.</p>
+      </article>
+      <article class="s2-col">
+        <svg class="s2-art" viewBox="0 0 240 140" aria-hidden="true">
+          <path d="M6 70 H232"/><path class="g" d="M6 70 H232"/>
+          <circle class="dotg" cx="20" cy="70" r="6"/><circle class="dotg" cx="84" cy="70" r="6"/><circle class="dotg" cx="152" cy="70" r="6"/><circle class="dotg" cx="220" cy="70" r="6"/>
+        </svg>
+        <h3>Event and booking management</h3>
+        <p>Intake, scheduling and payment tracking for event and booking businesses, from first contact through payment collection.</p>
+      </article>
+      <article class="s2-col">
+        <svg class="s2-art" viewBox="0 0 240 140" aria-hidden="true">
+          <path d="M6 14 C40 10 50 34 90 46"/><path d="M6 30 C30 40 60 30 90 50"/><path d="M6 46 C44 60 54 44 90 56"/><path d="M6 62 C34 54 60 74 90 64"/><path d="M6 78 C40 86 56 70 90 72"/><path d="M6 94 C30 80 62 96 90 80"/><path d="M6 110 C44 100 52 92 90 86"/><path d="M6 126 C36 116 60 104 90 92"/><path d="M6 134 C40 130 64 110 90 98"/>
+          <path d="M90 46 C120 46 130 46 232 46"/><path class="g" d="M90 70 H232"/><path d="M90 98 C120 98 130 94 232 94"/>
+        </svg>
+        <h3>Business process optimization and support</h3>
+        <p>We cut the inefficiencies and manual work out of how you run today, then keep your system running with monthly support plans.</p>
+      </article>
+    </div>
+
+    <!-- S3: dark band with three tall panels (static) -->
+    <div class="s3" data-pick="services" data-val="s3" hidden>
+      <article class="s3-panel"><h3>Custom workflow and automation systems</h3><p>Automated workflows, custom databases, and connections to tools like Google Sheets, CRMs and scheduling systems, built around how your business runs.</p></article>
+      <article class="s3-panel"><h3>Event and booking management</h3><p>Intake, scheduling and payment tracking for event and booking businesses, from first contact through payment collection.</p></article>
+      <article class="s3-panel"><h3>Business process optimization and support</h3><p>We cut the inefficiencies and manual work out of how you run today, then keep your system running with monthly support plans.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. Questions (switch: questions=1|2) ============ -->
+<section class="sec faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 class="sec-h" id="faq-title">Questions</h2>
+
+    <!-- 1: large two-column list, one open at a time -->
+    <div class="q1" data-pick="questions" data-val="1">
+      <div class="q1-list" role="tablist" aria-orientation="vertical" aria-label="Questions">
+        <button type="button" role="tab" id="qt1" aria-controls="qp1" aria-selected="true">What kinds of businesses do you work with?</button>
+        <button type="button" role="tab" id="qt2" aria-controls="qp2" aria-selected="false" tabindex="-1">Do I have to use rigid, off-the-shelf software?</button>
+        <button type="button" role="tab" id="qt3" aria-controls="qp3" aria-selected="false" tabindex="-1">Do you offer ongoing support?</button>
+        <button type="button" role="tab" id="qt4" aria-controls="qp4" aria-selected="false" tabindex="-1">Can you help if I plan to sell or retire?</button>
+        <button type="button" role="tab" id="qt5" aria-controls="qp5" aria-selected="false" tabindex="-1">How do I get started?</button>
+      </div>
+      <div class="q1-answers">
+        <div role="tabpanel" id="qp1" aria-labelledby="qt1"><p>Small businesses. We build custom operational systems for them, including event and booking businesses.</p></div>
+        <div role="tabpanel" id="qp2" aria-labelledby="qt2" hidden><p>No. We build systems tailored to your business. They can connect to tools you already use, such as Google Sheets, CRMs and scheduling systems.</p></div>
+        <div role="tabpanel" id="qp3" aria-labelledby="qt3" hidden><p>Yes. We provide ongoing system support and maintenance through monthly support plans.</p></div>
+        <div role="tabpanel" id="qp4" aria-labelledby="qt4" hidden><p>Yes. We help with business continuity and transition planning for a sale, a retirement or unexpected events.</p></div>
+        <div role="tabpanel" id="qp5" aria-labelledby="qt5" hidden><p>Send us a message with the <a href="#contact">form below</a>, or email or call us. Our details are in the contact section.</p></div>
+      </div>
+    </div>
+
+    <!-- 2: quiet cards, all answers visible -->
+    <div class="q2" data-pick="questions" data-val="2" hidden>
+      <article><h3>What kinds of businesses do you work with?</h3><p>Small businesses. We build custom operational systems for them, including event and booking businesses.</p></article>
+      <article><h3>Do I have to use rigid, off-the-shelf software?</h3><p>No. We build systems tailored to your business. They can connect to tools you already use, such as Google Sheets, CRMs and scheduling systems.</p></article>
+      <article><h3>Do you offer ongoing support?</h3><p>Yes. We provide ongoing system support and maintenance through monthly support plans.</p></article>
+      <article><h3>Can you help if I plan to sell or retire?</h3><p>Yes. We help with business continuity and transition planning for a sale, a retirement or unexpected events.</p></article>
+      <article><h3>How do I get started?</h3><p>Send us a message with the <a href="#contact">form below</a>, or email or call us. Our details are in the contact section.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. Contact ============ -->
+<section class="sec contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div class="contact-text">
+      <h2 id="contact-title">Tell us where your week goes.</h2>
+      <p>Send a message, or reach us directly.</p>
+      <dl class="reach">
+        <div><dt>Email</dt><dd><a href="mailto:Megan@WorkFlowGRP.com">Megan@WorkFlowGRP.com</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+13023977904">302-397-7904</a></dd></div>
+        <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/WorkflowSystemsGRP/" target="_blank" rel="noopener">Workflow Systems Group</a></dd></div>
+      </dl>
+    </div>
+
+    <div class="form-wrap">
+      <form class="form" id="lead-form" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New website inquiry: WorkFlow Systems Group">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" required>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone <span class="opt">optional</span></label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-biz">Business name <span class="opt">optional</span></label>
+          <input id="f-biz" name="business" type="text" autocomplete="organization" enterkeyhint="next">
+        </div>
+
+        <fieldset class="field picks" id="f-needs">
+          <legend>What do you need help with? <span class="opt">(tap any)</span></legend>
+          <label><input type="checkbox" name="needs" value="Custom workflow and automation systems"><span>Workflow &amp; automation</span></label>
+          <label><input type="checkbox" name="needs" value="Event and booking management"><span>Event &amp; booking management</span></label>
+          <label><input type="checkbox" name="needs" value="Process optimization and support"><span>Process optimization &amp; support</span></label>
+          <label><input type="checkbox" name="needs" value="Not sure yet"><span>Not sure yet</span></label>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-msg">Anything else? <span class="opt">optional</span></label>
+          <textarea id="f-msg" name="message" rows="3" placeholder="Example: Scheduling and payments live in three different spreadsheets." enterkeyhint="send"></textarea>
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button class="btn btn-block" type="submit">Send message</button>
+      </form>
+
+      <div class="form-done" id="form-done" tabindex="-1" hidden>
+        <h3>Got it. Your message is in.</h3>
+        <p>Thank you. We’ll reply by email or phone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ Footer (v2's) ============ -->
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="#top" aria-label="Workflow Systems Group, back to top">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="23.2 14.5" transform="rotate(-187.4 24 24)"/>
+          <circle cx="24" cy="6" r="3.4" fill="var(--green-light)"/>
+          <circle cx="39.59" cy="33" r="3.4" fill="currentColor"/>
+          <circle cx="8.41" cy="33" r="3.4" fill="currentColor"/>
+        </svg>
+        <span class="brand-word">Workflow<span>Systems Group</span></span>
+      </a>
+      <p>Custom operational systems that scale your business.</p>
+    </div>
+    <address class="foot-contact">
+      <a href="mailto:Megan@WorkFlowGRP.com">Megan@WorkFlowGRP.com</a>
+      <a href="tel:+13023977904">302-397-7904</a>
+      <a href="https://www.facebook.com/WorkflowSystemsGRP/" target="_blank" rel="noopener">Facebook</a>
+    </address>
+  </div>
+  <div class="wrap"><p class="foot-legal">&copy; <span id="yr">2026</span> Workflow Systems Group. All rights reserved.</p></div>
+</footer>
+
+<!-- ============ Full-screen example (one focus at a time) ============ -->
+<div class="ex" id="ex" role="dialog" aria-modal="true" aria-labelledby="ex-title" hidden>
+  <div class="ex-top">
+    <p class="ex-title" id="ex-title"></p>
+    <button type="button" class="ex-close" id="ex-close">Close<span aria-hidden="true" class="x"></span></button>
+  </div>
+  <div class="ex-stage" id="ex-stage"></div>
+  <div class="ex-foot">
+    <p class="cap" id="ex-cap" aria-live="polite"></p>
+    <div class="stepper">
+      <span class="dots" id="ex-dots" aria-hidden="true"></span>
+      <button type="button" class="btn-line" id="ex-back">Back</button>
+      <button type="button" class="btn" id="ex-next">Next</button>
+    </div>
+    <p class="ex-note">An illustration of the idea, not a real customer.</p>
+  </div>
+</div>
+
+<!-- ============ Example scenes (cloned into the full-screen view and the I3 stage) ============ -->
+<template id="tpl-flow">
+  <div class="scene sc-flow" aria-hidden="true">
+    <div class="sf-form">
+      <p class="sf-h">New customer</p>
+      <p class="sf-f"><span>Name</span><b class="ty" style="--n:10">Dana Reyes</b></p>
+      <p class="sf-f"><span>Email</span><b class="ty" style="--n:16">dana@example.com</b></p>
+      <p class="sf-f"><span>Date</span><b class="ty" style="--n:12">Sat, June 21</b></p>
+      <p class="sf-saved" data-at="2">Saved once</p>
+    </div>
+    <svg class="sf-wires" viewBox="0 0 100 300" preserveAspectRatio="none">
+      <path data-at="2" d="M0 150 C50 150 50 50 100 50"/>
+      <path data-at="3" d="M0 150 H100"/>
+      <path data-at="4" d="M0 150 C50 150 50 250 100 250"/>
+    </svg>
+    <div class="sf-dests">
+      <div class="sf-d" data-at="2">
+        <p class="sf-dh">Spreadsheet</p>
+        <div class="sf-sheet"><span>Lee Park</span><span>lee@example.com</span><span>May 30</span><span>Sam Ortiz</span><span>sam@example.com</span><span>June 14</span><span class="nw">Dana Reyes</span><span class="nw">dana@example.com</span><span class="nw">June 21</span></div>
+      </div>
+      <div class="sf-d" data-at="3">
+        <p class="sf-dh">Calendar</p>
+        <div class="sf-cal"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span><i></i><i></i><i></i><i></i><i></i><i class="nw"><b>Dana Reyes</b></i><i></i></div>
+      </div>
+      <div class="sf-d" data-at="4">
+        <p class="sf-dh">Invoice</p>
+        <div class="sf-inv"><span>Bill to</span><b class="nw">Dana Reyes</b><span>Send to</span><b class="nw">dana@example.com</b><span>Event date</span><b class="nw">June 21</b></div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-book">
+  <div class="scene sc-book" aria-hidden="true">
+    <ol class="sb-cols"><li data-at="1">Inquiry</li><li data-at="2">Date held</li><li data-at="3">Deposit paid</li><li data-at="4">Paid in full</li></ol>
+    <div class="sb-track"><i class="sb-fill"></i><b data-at="1"></b><b data-at="2"></b><b data-at="3"></b><b data-at="4"></b></div>
+    <div class="sb-lane">
+      <div class="sb-card">
+        <p class="sb-name">Dana Reyes</p>
+        <p class="sb-date">Saturday, June 21</p>
+        <p class="sb-status"><span data-only="1">New inquiry from your website</span><span data-only="2">Date held on the calendar</span><span data-only="3">Deposit received</span><span data-only="4">Balance received</span></p>
+        <div class="sb-pay"><span class="pd" data-at="3">Deposit</span><span class="pd" data-at="4">Balance</span></div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-proc">
+  <div class="scene sc-proc" aria-hidden="true">
+    <div class="sp-list">
+      <p class="sp-h"><span data-only="1">Booking one client by hand: 9 steps</span><span data-only="2">6 of them are copying and checking</span><span data-only="3 4">With a system: 3 steps</span></p>
+      <ol>
+        <li class="keep"><span>Read the new inquiry</span></li>
+        <li class="auto"><span>Copy it into the spreadsheet</span><em>Automatic</em></li>
+        <li class="auto"><span>Check the calendar for the date</span><em>Automatic</em></li>
+        <li class="keep"><span>Confirm the date with the client</span></li>
+        <li class="auto"><span>Add the date to the calendar</span><em>Automatic</em></li>
+        <li class="auto"><span>Type up the invoice</span><em>Automatic</em></li>
+        <li class="auto"><span>Email the invoice</span><em>Automatic</em></li>
+        <li class="auto"><span>Check whether they paid</span><em>Automatic</em></li>
+        <li class="keep"><span>Look over the week’s bookings</span></li>
+      </ol>
+    </div>
+    <div class="sp-plan" data-at="4">
+      <p class="sp-ph">Monthly support plan</p>
+      <div class="sp-months"><span><b></b>Jan</span><span><b></b>Feb</span><span><b></b>Mar</span><span><b></b>Apr</span></div>
+      <p class="sp-pt">Checked, maintained and adjusted as the business changes.</p>
+    </div>
+  </div>
+</template>
+
+<script src="variants.js"></script>
+<script src="main.js" defer></script>
+</body>
+</html>
