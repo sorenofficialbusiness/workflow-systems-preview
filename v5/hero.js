@@ -241,11 +241,14 @@
     },
     /* 2. Filed: folders slide up once; the folder under the cursor lifts its slip. */
     "2": function (root) {
-      var fos = Array.prototype.slice.call(root.querySelectorAll(".fo")), box = root.querySelector(".fos"), undo = settle(root);
+      var fos = Array.prototype.slice.call(root.querySelectorAll(".fo")), undo = settle(root);
       function up(i) { fos.forEach(function (f, n) { f.classList.toggle("up", n === i); }); }
       up(-1);
       if (RM.matches) return { stop: undo };
-      function mv(e) { var r = box.getBoundingClientRect(), t = (e.clientX - r.left) / r.width; up(t < 0 || t > 1 ? -1 : Math.min(3, Math.floor(t * 4))); }
+      function mv(e) { /* the words sit on top of the folders, so look through them */
+        var hit = document.elementsFromPoint(e.clientX, e.clientY).map(function (n) { return n.closest(".fo"); }).filter(Boolean)[0];
+        up(hit ? fos.indexOf(hit) : -1);
+      }
       function out() { up(-1); }
       root.addEventListener("pointermove", mv); root.addEventListener("pointerleave", out);
       return { stop: function () { undo(); up(-1); root.removeEventListener("pointermove", mv); root.removeEventListener("pointerleave", out); } };

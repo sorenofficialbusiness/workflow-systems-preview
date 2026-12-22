@@ -99,4 +99,10 @@
   .hero .hv4-in { align-items: flex-start; min-height: 820px; }
   .hero .hv4 .hv-copy { max-width: none; }
 }
+@media (max-width: 480px) { /* wider tabs, smaller names: "Scheduling" sits inside its tab down to 320 */
+  .hero .fo-tab, .hero .fo-name { left: calc(1.7% + var(--i) * 23.4%); width: 26.4%; }
+  .hero .fo-slip { left: calc(6.4% + var(--i) * 23.4%); }
+  .hero .fo-face { border-radius: 6px 6px 0 0; }
+  .hero .fo-name { font-size: 13px; letter-spacing: -.01em; }
+}
 @media (prefers-reduced-motion: reduce) { .hero *, .hero *::before { transition: none !important; } }

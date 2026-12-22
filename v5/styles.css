@@ -11,10 +11,11 @@
   --ink: #12203A;
   --ink-2: #1A2B4A;
   --slate: #4F5970;
-  --mute: #8A93A6;
+  --mute: #5F687C;
   --rule: #D8DCD4;
   --tint: #EAF1E5;
   --green: #3F8A2A;
+  --green-btn: #3A8026; /* white text on it: 4.9:1 */
   --green-dark: #2F6B1F;
   --green-light: #9BD67E;
   --pale: #C5CDDC;
@@ -49,7 +50,7 @@ figure { margin: 0; }
 .wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; }
 
 /* ---------- Buttons ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; background: var(--green); color: #fff; font: inherit; font-weight: 700; font-size: 18px; line-height: 1.2; text-decoration: none; border: 0; border-radius: 999px; cursor: pointer; transition: background-color .15s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; background: var(--green-btn); color: #fff; font: inherit; font-weight: 700; font-size: 18px; line-height: 1.2; text-decoration: none; border: 0; border-radius: 999px; cursor: pointer; transition: background-color .15s; }
 .btn:hover { background: var(--green-dark); }
 .btn:disabled { opacity: .45; cursor: default; }
 .btn-small { min-height: 44px; padding: 0 22px; font-size: 16px; }
@@ -135,7 +136,7 @@ figure { margin: 0; }
 .svc-pad h4 { margin: 0 0 6px; font: 600 16px/1.4 var(--font-body); }
 .svc-pad ul { list-style: none; margin: 0; padding: 0; }
 .svc-pad li { padding: 11px 0; border-top: 1px solid var(--rule); font-size: 17px; line-height: 1.4; color: var(--slate); }
-.svc-go { position: relative; z-index: 2; display: inline-flex; align-items: center; min-height: 48px; margin: 14px 0 4px; padding: 0 24px; border-radius: 999px; background: var(--green); color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; }
+.svc-go { position: relative; z-index: 2; display: inline-flex; align-items: center; min-height: 48px; margin: 14px 0 4px; padding: 0 24px; border-radius: 999px; background: var(--green-btn); color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; }
 .svc-go:hover { background: var(--green-dark); }
 .services .svc-go:focus-visible { outline-offset: -5px; outline-color: #fff; }
 .svc-more { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 28px; font-weight: 600; font-size: 17px; color: var(--green-dark); }
