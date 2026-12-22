@@ -94,22 +94,22 @@ figure { margin: 0; }
 .draw path { fill: none; stroke: var(--ink); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
 .draw text { font-family: var(--font-body); font-weight: 600; font-size: 16px; fill: var(--slate); paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
 
-/* A: spaghetti route */
+/* C: one booking's path */
 .spag .route { stroke-width: 2; }
 .spag .tip { stroke-width: 2; }
 .spag .stop circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
 .spag .stop text { fill: var(--ink); font-size: 17px; }
 .spag .start { fill: var(--ink); }
 
-/* B: everything goes through you */
+/* A: everything goes through you */
 .hub path { stroke-width: 2; }
 .hub .stop circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
 .hub .stop text { fill: var(--ink); font-size: 17px; }
 .hub .you { fill: var(--ink); }
 .draw .you-t { fill: #fff; stroke: none; font-size: 19px; font-weight: 700; }
 
-/* C: the same path as you grow */
-.grow { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
+/* B: the same path as you grow */
+.grow { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .grow b { display: block; margin-top: 18px; font-size: 18px; font-weight: 600; line-height: 1.3; }
 .grow span { font-size: 16px; color: var(--slate); }
 .gr path { stroke-width: 4.5; }
@@ -247,6 +247,14 @@ fieldset[aria-invalid="true"] { outline: 2px solid #B3261E; outline-offset: 6px;
   .qa-a { padding-right: 0; }
   .qa summary { gap: 18px; }
   .panel { padding: 30px 24px 24px; }
+}
+/* Phones: the hub grows into the space its two left labels used; those labels move above and below their stops */
+@media (max-width: 500px) {
+  .hub { width: 114%; margin-left: -13%; }
+  .hub .stop text { font-size: 21px; }
+  .draw .you-t { font-size: 21px; }
+  .hub .lab-up { text-anchor: middle; transform: translate(17px, -26px); }
+  .hub .lab-down { text-anchor: middle; transform: translate(17px, 29px); }
 }
 @media (max-width: 400px) {
   .brand-word { font-size: 18px; }

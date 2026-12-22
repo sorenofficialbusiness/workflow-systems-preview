@@ -3,7 +3,8 @@
    TO REMOVE after the picks: see REDESIGN-V4.md (hard-code the picks, delete the other [data-pick] blocks,
    this file, its <script> tag and the .rv-* CSS). */
 (function () {
-  var KEY = "wf5-picks", REV = 1;
+  var KEY = "wf5-picks", REV = 2; // bump REV when option letters change meaning, and list the section in RELETTERED
+  var RELETTERED = { problem: true }; // a pick saved under another REV is ignored for these sections
   var SECTIONS = [
     { key: "hero", title: "Landing section (hero)", def: "1", opts: [
       ["1", "Wide lines", "Navy with a drafting grid. Loose lines pull into one system and bend away from the cursor. Text and lines sit in the header's column."],
@@ -12,9 +13,9 @@
       ["4", "Made to fit", "Soft sage and dark green. Two pieces cut for each other: your business and your system. They slide together, and ease apart a little under your cursor."]
     ] },
     { key: "problem", title: "The problem (under the hero)", def: "a", opts: [
-      ["a", "One booking's path", "Text left. Right: one booking's tangled route between six stops: inquiry, spreadsheet, calendar, group text, invoice, bank app. The one you picked, unchanged."],
-      ["b", "Everything goes through you", "Text left. Right: you in the middle, and every job (inquiries, calendar, deposits, invoices, team schedule, emails) looping out from you and back."],
-      ["c", "The same path as you grow", "Text left. Right: the booking path from A at 5, 20 and 60 bookings a week. One loop becomes a tangle, so it doesn't scale."]
+      ["a", "Everything goes through you", "Text left. Right: you in the middle, and seven jobs (new inquiry, calendar, deposits, invoices, team schedule, spreadsheet, customer emails) each looping out from you and back."],
+      ["b", "The same path as you grow", "Text left. Right: the path a booking takes, drawn at 5, 20 and 60 bookings a week. One loop you can follow becomes a tangle, so it doesn't scale."],
+      ["c", "One booking's path", "Text left. Right: one booking's tangled route between six stops: inquiry, spreadsheet, calendar, group text, invoice, bank app. Kept as a spare."]
     ] }
   ];
   var DEF = {}; SECTIONS.forEach(function (s) { DEF[s.key] = s.def; });
@@ -24,6 +25,7 @@
     try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
     if (!saved || typeof saved !== "object") saved = {};
     try { new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); } catch (e) {}
+    if (saved.r !== REV) Object.keys(RELETTERED).forEach(function (k) { delete saved[k]; });
     SECTIONS.forEach(function (s) {
       p[s.key] = valid(s.key, q[s.key]) ? q[s.key] : valid(s.key, saved[s.key]) ? saved[s.key] : s.def;
     });
